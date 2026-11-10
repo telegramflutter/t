@@ -3806,6 +3806,46 @@ class ClientContacts {
     // Return the result.
     return response._to<Boolean>();
   }
+
+  /// Export No Paid Messages Token.
+  ///
+  /// ID: `83c586ae`.
+  Future<Result<ExportedNoPaidMessagesTokenBase>> exportNoPaidMessagesToken({
+    required bool revoke,
+    required bool temporary,
+  }) async {
+    // Preparing the request.
+    final request = ContactsExportNoPaidMessagesToken(
+      revoke: revoke,
+      temporary: temporary,
+    );
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<ExportedNoPaidMessagesTokenBase>();
+  }
+
+  /// Import No Paid Messages Token.
+  ///
+  /// ID: `35a7c6ca`.
+  Future<Result<UserBase>> importNoPaidMessagesToken({
+    required InputUserBase userId,
+    required String token,
+  }) async {
+    // Preparing the request.
+    final request = ContactsImportNoPaidMessagesToken(
+      userId: userId,
+      token: token,
+    );
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<UserBase>();
+  }
 }
 
 /// Messages.
@@ -6218,7 +6258,7 @@ class ClientMessages {
 
   /// Accept Url Auth.
   ///
-  /// ID: `67a3f0de`.
+  /// ID: `18dd4e92`.
   Future<Result<UrlAuthResultBase>> acceptUrlAuth({
     required bool writeAllowed,
     required bool sharePhoneNumber,
@@ -6227,6 +6267,7 @@ class ClientMessages {
     int? buttonId,
     String? url,
     String? matchCode,
+    InputTonConnectOauthSessionBase? tonconnectSession,
   }) async {
     // Preparing the request.
     final request = MessagesAcceptUrlAuth(
@@ -6237,6 +6278,7 @@ class ClientMessages {
       buttonId: buttonId,
       url: url,
       matchCode: matchCode,
+      tonconnectSession: tonconnectSession,
     );
 
     // Invoke and wait for response.
@@ -9351,6 +9393,205 @@ class ClientMessages {
     // Return the result.
     return response._to<WebViewResultBase>();
   }
+
+  /// Set Share Theme.
+  ///
+  /// ID: `698a9b1a`.
+  Future<Result<Boolean>> setShareTheme({
+    required InputPeerBase peer,
+    required ShareThemeBase theme,
+  }) async {
+    // Preparing the request.
+    final request = MessagesSetShareTheme(peer: peer, theme: theme);
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<Boolean>();
+  }
+
+  /// Get Share Theme Backdrops.
+  ///
+  /// ID: `f4599ef2`.
+  Future<Result<ShareThemeBackdropsBase>> getShareThemeBackdrops({
+    required int hash,
+  }) async {
+    // Preparing the request.
+    final request = MessagesGetShareThemeBackdrops(hash: hash);
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<ShareThemeBackdropsBase>();
+  }
+
+  /// Get Bot Widget Query Answer.
+  ///
+  /// ID: `5c550579`.
+  Future<Result<MessagesBotWidgetQueryAnswerBase>> getBotWidgetQueryAnswer({
+    required InputPeerBase peer,
+    required int msgId,
+    required WidgetQueryTypeBase queryType,
+    required Uint8List data,
+  }) async {
+    // Preparing the request.
+    final request = MessagesGetBotWidgetQueryAnswer(
+      peer: peer,
+      msgId: msgId,
+      queryType: queryType,
+      data: data,
+    );
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<MessagesBotWidgetQueryAnswerBase>();
+  }
+
+  /// Set Bot Widget Query Answer.
+  ///
+  /// ID: `f8cdec6a`.
+  Future<Result<Boolean>> setBotWidgetQueryAnswer({
+    required int queryId,
+    String? result,
+  }) async {
+    // Preparing the request.
+    final request = MessagesSetBotWidgetQueryAnswer(
+      queryId: queryId,
+      result: result,
+    );
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<Boolean>();
+  }
+
+  /// Edit Message Widget Data.
+  ///
+  /// ID: `f624bc1e`.
+  Future<Result<UpdatesBase>> editMessageWidgetData({
+    required InputPeerBase peer,
+    required int id,
+    String? publicData,
+    String? chatData,
+  }) async {
+    // Preparing the request.
+    final request = MessagesEditMessageWidgetData(
+      peer: peer,
+      id: id,
+      publicData: publicData,
+      chatData: chatData,
+    );
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<UpdatesBase>();
+  }
+
+  /// Edit Inline Bot Message Widget Data.
+  ///
+  /// ID: `6396ce2b`.
+  Future<Result<Boolean>> editInlineBotMessageWidgetData({
+    required InputBotInlineMessageIDBase id,
+    String? publicData,
+    String? chatData,
+  }) async {
+    // Preparing the request.
+    final request = MessagesEditInlineBotMessageWidgetData(
+      id: id,
+      publicData: publicData,
+      chatData: chatData,
+    );
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<Boolean>();
+  }
+
+  /// Edit Widget Data.
+  ///
+  /// ID: `eac343c0`.
+  Future<Result<Boolean>> editWidgetData({
+    required int widgetId,
+    required String publicData,
+    int? cacheTime,
+  }) async {
+    // Preparing the request.
+    final request = MessagesEditWidgetData(
+      widgetId: widgetId,
+      publicData: publicData,
+      cacheTime: cacheTime,
+    );
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<Boolean>();
+  }
+
+  /// Get Widget Public Data.
+  ///
+  /// ID: `6fc53181`.
+  Future<Result<MessagesWidgetPublicDataBase>> getWidgetPublicData({
+    required InputPeerBase peer,
+    required int msgId,
+    required int hash,
+  }) async {
+    // Preparing the request.
+    final request = MessagesGetWidgetPublicData(
+      peer: peer,
+      msgId: msgId,
+      hash: hash,
+    );
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<MessagesWidgetPublicDataBase>();
+  }
+
+  /// Transcribe Audio File.
+  ///
+  /// ID: `072d2ef7`.
+  Future<Result<MessagesTranscribedAudioBase>> transcribeAudioFile({
+    required InputFileBase file,
+  }) async {
+    // Preparing the request.
+    final request = MessagesTranscribeAudioFile(file: file);
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<MessagesTranscribedAudioBase>();
+  }
+
+  /// Get Transcription Langs.
+  ///
+  /// ID: `ba6cd9aa`.
+  Future<Result<Vector<String>>> getTranscriptionLangs({
+    InputPeerBase? peer,
+  }) async {
+    // Preparing the request.
+    final request = MessagesGetTranscriptionLangs(peer: peer);
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._toVector<String>();
+  }
 }
 
 /// Updates.
@@ -10944,17 +11185,19 @@ class ClientChannels {
 
   /// Toggle Forum.
   ///
-  /// ID: `3ff75734`.
+  /// ID: `a2952b54`.
   Future<Result<UpdatesBase>> toggleForum({
     required InputChannelBase channel,
     required bool enabled,
     required bool tabs,
+    required bool sidebar,
   }) async {
     // Preparing the request.
     final request = ChannelsToggleForum(
       channel: channel,
       enabled: enabled,
       tabs: tabs,
+      sidebar: sidebar,
     );
 
     // Invoke and wait for response.
@@ -12919,15 +13162,15 @@ class ClientPayments {
 
   /// Get Star Gift Withdrawal Url.
   ///
-  /// ID: `d06e93a8`.
+  /// ID: `c8ca817b`.
   Future<Result<PaymentsStarGiftWithdrawalUrlBase>> getStarGiftWithdrawalUrl({
     required InputSavedStarGiftBase stargift,
-    required InputCheckPasswordSRPBase password,
+    required Uint8List tmpPassword,
   }) async {
     // Preparing the request.
     final request = PaymentsGetStarGiftWithdrawalUrl(
       stargift: stargift,
-      password: password,
+      tmpPassword: tmpPassword,
     );
 
     // Invoke and wait for response.
@@ -13497,6 +13740,83 @@ class ClientPayments {
 
     // Return the result.
     return response._to<OnrampSessionBase>();
+  }
+
+  /// Withdraw Star Gift.
+  ///
+  /// ID: `ec2030ae`.
+  Future<Result<Boolean>> withdrawStarGift({
+    required bool keepOnProfile,
+    required InputSavedStarGiftBase stargift,
+    required Uint8List tmpPassword,
+  }) async {
+    // Preparing the request.
+    final request = PaymentsWithdrawStarGift(
+      keepOnProfile: keepOnProfile,
+      stargift: stargift,
+      tmpPassword: tmpPassword,
+    );
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<Boolean>();
+  }
+
+  /// Deposit Star Gift.
+  ///
+  /// ID: `c0a2ea9f`.
+  Future<Result<PaymentsStarGiftDepositPayloadBase>> depositStarGift({
+    required bool hideSender,
+    required InputPeerBase peer,
+    required String slug,
+  }) async {
+    // Preparing the request.
+    final request = PaymentsDepositStarGift(
+      hideSender: hideSender,
+      peer: peer,
+      slug: slug,
+    );
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<PaymentsStarGiftDepositPayloadBase>();
+  }
+
+  /// Display Star Gift.
+  ///
+  /// ID: `4aa5f0fe`.
+  Future<Result<Boolean>> displayStarGift({
+    InputPeerBase? peer,
+    required String slug,
+  }) async {
+    // Preparing the request.
+    final request = PaymentsDisplayStarGift(peer: peer, slug: slug);
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<Boolean>();
+  }
+
+  /// Delete Star Gift.
+  ///
+  /// ID: `3cdaf8aa`.
+  Future<Result<Boolean>> deleteStarGift({
+    required InputSavedStarGiftBase stargift,
+  }) async {
+    // Preparing the request.
+    final request = PaymentsDeleteStarGift(stargift: stargift);
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<Boolean>();
   }
 }
 
@@ -17112,5 +17432,25 @@ class ClientWallet {
 
     // Return the result.
     return response._to<WalletTonConnectSessionsBase>();
+  }
+
+  /// Set Card Stickers.
+  ///
+  /// ID: `068509ac`.
+  Future<Result<WalletCardBase>> setCardStickers({
+    required List<InputWalletCardStickerBase> stickers,
+    String? bgNftAddress,
+  }) async {
+    // Preparing the request.
+    final request = WalletSetCardStickers(
+      stickers: stickers,
+      bgNftAddress: bgNftAddress,
+    );
+
+    // Invoke and wait for response.
+    final response = await _c.invoke(request);
+
+    // Return the result.
+    return response._to<WalletCardBase>();
   }
 }

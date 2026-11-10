@@ -2707,6 +2707,202 @@ class InputMediaStakeDice extends InputMediaBase {
   }
 }
 
+/// Input Media Widget.
+///
+/// ID: `44f6c04e`.
+class InputMediaWidget extends InputMediaBase {
+  /// Input Media Widget constructor.
+  const InputMediaWidget({
+    required this.allowQueries,
+    required this.sharedWidget,
+    required this.width,
+    required this.height,
+    required this.html,
+    this.publicData,
+    this.chatData,
+  }) : super._();
+
+  /// Deserialize.
+  factory InputMediaWidget.deserialize(BinaryReader reader) {
+    // Read [InputMediaWidget] fields.
+    final flags = reader.readInt32();
+    final allowQueries = (flags & 1) != 0;
+    final sharedWidget = (flags & 2) != 0;
+    final width = reader.readInt32();
+    final height = reader.readInt32();
+    final html = reader.readString();
+    final hasPublicDataField = (flags & 4) != 0;
+    final publicData = hasPublicDataField ? reader.readString() : null;
+    final hasChatDataField = (flags & 8) != 0;
+    final chatData = hasChatDataField ? reader.readString() : null;
+
+    // Construct [InputMediaWidget] object.
+    final returnValue = InputMediaWidget(
+      allowQueries: allowQueries,
+      sharedWidget: sharedWidget,
+      width: width,
+      height: height,
+      html: html,
+      publicData: publicData,
+      chatData: chatData,
+    );
+
+    // Now return the deserialized [InputMediaWidget].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(
+      b00: allowQueries,
+      b01: sharedWidget,
+      b02: publicData != null,
+      b03: chatData != null,
+    );
+
+    return v;
+  }
+
+  /// allow_queries: bit 0 of flags.0?true
+  final bool allowQueries;
+
+  /// shared_widget: bit 1 of flags.1?true
+  final bool sharedWidget;
+
+  /// Width.
+  ///
+  /// Field type is Int32.
+  final int width;
+
+  /// Height.
+  ///
+  /// Field type is Int32.
+  final int height;
+
+  /// Html.
+  final String html;
+
+  /// Public Data.
+  final String? publicData;
+
+  /// Chat Data.
+  final String? chatData;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x44f6c04e.
+    buffer.writeInt32(0x44f6c04e);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt32(width);
+    buffer.writeInt32(height);
+    buffer.writeString(html);
+    final localPublicDataCopy = publicData;
+    if (localPublicDataCopy != null) {
+      buffer.writeString(localPublicDataCopy);
+    }
+    final localChatDataCopy = chatData;
+    if (localChatDataCopy != null) {
+      buffer.writeString(localChatDataCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "44f6c04e",
+      "\$name": "InputMediaWidget",
+      "flags": flags,
+      "allowQueries": allowQueries,
+      "sharedWidget": sharedWidget,
+      "width": width,
+      "height": height,
+      "html": html,
+      "publicData": publicData,
+      "chatData": chatData,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Input Media Widget Id.
+///
+/// ID: `7c855cb5`.
+class InputMediaWidgetId extends InputMediaBase {
+  /// Input Media Widget Id constructor.
+  const InputMediaWidgetId({required this.widgetId, this.chatData}) : super._();
+
+  /// Deserialize.
+  factory InputMediaWidgetId.deserialize(BinaryReader reader) {
+    // Read [InputMediaWidgetId] fields.
+    final flags = reader.readInt32();
+    final widgetId = reader.readInt64();
+    final hasChatDataField = (flags & 1) != 0;
+    final chatData = hasChatDataField ? reader.readString() : null;
+
+    // Construct [InputMediaWidgetId] object.
+    final returnValue = InputMediaWidgetId(
+      widgetId: widgetId,
+      chatData: chatData,
+    );
+
+    // Now return the deserialized [InputMediaWidgetId].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: chatData != null);
+
+    return v;
+  }
+
+  /// Widget Id.
+  ///
+  /// Field type is Int64.
+  final int widgetId;
+
+  /// Chat Data.
+  final String? chatData;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x7c855cb5.
+    buffer.writeInt32(0x7c855cb5);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt64(widgetId);
+    final localChatDataCopy = chatData;
+    if (localChatDataCopy != null) {
+      buffer.writeString(localChatDataCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "7c855cb5",
+      "\$name": "InputMediaWidgetId",
+      "flags": flags,
+      "widgetId": widgetId,
+      "chatData": chatData,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
 /// Input Chat Photo Empty.
 ///
 /// ID: `1ca48f57`.
@@ -4466,6 +4662,7 @@ class User extends UserBase {
     required this.botCanManageBots,
     required this.botGuestchat,
     required this.botGuard,
+    required this.botForumSidebar,
     required this.id,
     this.accessHash,
     this.firstName,
@@ -4524,6 +4721,7 @@ class User extends UserBase {
     final botCanManageBots = (flags2 & 262144) != 0;
     final botGuestchat = (flags2 & 524288) != 0;
     final botGuard = (flags2 & 1048576) != 0;
+    final botForumSidebar = (flags2 & 4194304) != 0;
     final id = reader.readInt64();
     final hasAccessHashField = (flags & 1) != 0;
     final accessHash = hasAccessHashField ? reader.readInt64() : null;
@@ -4610,6 +4808,7 @@ class User extends UserBase {
       botCanManageBots: botCanManageBots,
       botGuestchat: botGuestchat,
       botGuard: botGuard,
+      botForumSidebar: botForumSidebar,
       id: id,
       accessHash: accessHash,
       firstName: firstName,
@@ -4688,6 +4887,7 @@ class User extends UserBase {
       b18: botCanManageBots,
       b19: botGuestchat,
       b20: botGuard,
+      b22: botForumSidebar,
       b00: usernames != null,
       b05: storiesMaxId != null,
       b08: color != null,
@@ -4790,6 +4990,9 @@ class User extends UserBase {
 
   /// bot_guard: bit 20 of flags2.20?true
   final bool botGuard;
+
+  /// bot_forum_sidebar: bit 22 of flags2.22?true
+  final bool botForumSidebar;
 
   /// Id.
   ///
@@ -4987,6 +5190,7 @@ class User extends UserBase {
       "botCanManageBots": botCanManageBots,
       "botGuestchat": botGuestchat,
       "botGuard": botGuard,
+      "botForumSidebar": botForumSidebar,
       "id": id,
       "accessHash": accessHash,
       "firstName": firstName,
@@ -5755,7 +5959,7 @@ class ChatForbidden extends ChatBase {
 
 /// Channel.
 ///
-/// ID: `d49f34c6`.
+/// ID: `7ad15240`.
 class Channel extends ChatBase {
   /// Channel constructor.
   const Channel({
@@ -5787,6 +5991,8 @@ class Channel extends ChatBase {
     required this.broadcastMessagesAllowed,
     required this.monoforum,
     required this.forumTabs,
+    required this.inNews,
+    required this.forumSidebar,
     required this.id,
     this.accessHash,
     required this.title,
@@ -5809,6 +6015,7 @@ class Channel extends ChatBase {
     this.sendPaidMessagesStars,
     this.linkedMonoforumId,
     this.linkedCommunityId,
+    this.pinnedMsgId,
   }) : super._();
 
   /// Deserialize.
@@ -5844,6 +6051,8 @@ class Channel extends ChatBase {
     final broadcastMessagesAllowed = (flags2 & 65536) != 0;
     final monoforum = (flags2 & 131072) != 0;
     final forumTabs = (flags2 & 524288) != 0;
+    final inNews = (flags2 & 2097152) != 0;
+    final forumSidebar = (flags2 & 8388608) != 0;
     final id = reader.readInt64();
     final hasAccessHashField = (flags & 8192) != 0;
     final accessHash = hasAccessHashField ? reader.readInt64() : null;
@@ -5901,6 +6110,8 @@ class Channel extends ChatBase {
     final hasLinkedCommunityIdField = (flags2 & 1048576) != 0;
     final linkedCommunityId =
         hasLinkedCommunityIdField ? reader.readInt64() : null;
+    final hasPinnedMsgIdField = (flags2 & 4194304) != 0;
+    final pinnedMsgId = hasPinnedMsgIdField ? reader.readInt32() : null;
 
     // Construct [Channel] object.
     final returnValue = Channel(
@@ -5932,6 +6143,8 @@ class Channel extends ChatBase {
       broadcastMessagesAllowed: broadcastMessagesAllowed,
       monoforum: monoforum,
       forumTabs: forumTabs,
+      inNews: inNews,
+      forumSidebar: forumSidebar,
       id: id,
       accessHash: accessHash,
       title: title,
@@ -5954,6 +6167,7 @@ class Channel extends ChatBase {
       sendPaidMessagesStars: sendPaidMessagesStars,
       linkedMonoforumId: linkedMonoforumId,
       linkedCommunityId: linkedCommunityId,
+      pinnedMsgId: pinnedMsgId,
     );
 
     // Now return the deserialized [Channel].
@@ -6005,6 +6219,8 @@ class Channel extends ChatBase {
       b16: broadcastMessagesAllowed,
       b17: monoforum,
       b19: forumTabs,
+      b21: inNews,
+      b23: forumSidebar,
       b00: usernames != null,
       b04: storiesMaxId != null,
       b07: color != null,
@@ -6016,6 +6232,7 @@ class Channel extends ChatBase {
       b14: sendPaidMessagesStars != null,
       b18: linkedMonoforumId != null,
       b20: linkedCommunityId != null,
+      b22: pinnedMsgId != null,
     );
 
     return v;
@@ -6105,6 +6322,12 @@ class Channel extends ChatBase {
   /// forum_tabs: bit 19 of flags2.19?true
   final bool forumTabs;
 
+  /// in_news: bit 21 of flags2.21?true
+  final bool inNews;
+
+  /// forum_sidebar: bit 23 of flags2.23?true
+  final bool forumSidebar;
+
   /// Id.
   ///
   /// Field type is Int64.
@@ -6173,11 +6396,14 @@ class Channel extends ChatBase {
   /// Linked Community Id.
   final int? linkedCommunityId;
 
+  /// Pinned Msg Id.
+  final int? pinnedMsgId;
+
   /// Serialize.
   @override
   void serialize(List<int> buffer) {
-    // Write type-id 0xd49f34c6.
-    buffer.writeInt32(0xd49f34c6);
+    // Write type-id 0x7ad15240.
+    buffer.writeInt32(0x7ad15240);
 
     // Write fields.
     buffer.writeInt32(flags);
@@ -6258,6 +6484,10 @@ class Channel extends ChatBase {
     if (localLinkedCommunityIdCopy != null) {
       buffer.writeInt64(localLinkedCommunityIdCopy);
     }
+    final localPinnedMsgIdCopy = pinnedMsgId;
+    if (localPinnedMsgIdCopy != null) {
+      buffer.writeInt32(localPinnedMsgIdCopy);
+    }
 
     // Finished serialization.
   }
@@ -6265,7 +6495,7 @@ class Channel extends ChatBase {
   @override
   Map<String, dynamic> toJson() {
     final returnValue = <String, dynamic>{
-      "\$hash": "d49f34c6",
+      "\$hash": "7ad15240",
       "\$name": "Channel",
       "flags": flags,
       "creator": creator,
@@ -6297,6 +6527,8 @@ class Channel extends ChatBase {
       "broadcastMessagesAllowed": broadcastMessagesAllowed,
       "monoforum": monoforum,
       "forumTabs": forumTabs,
+      "inNews": inNews,
+      "forumSidebar": forumSidebar,
       "id": id,
       "accessHash": accessHash,
       "title": title,
@@ -6319,6 +6551,7 @@ class Channel extends ChatBase {
       "sendPaidMessagesStars": sendPaidMessagesStars,
       "linkedMonoforumId": linkedMonoforumId,
       "linkedCommunityId": linkedCommunityId,
+      "pinnedMsgId": pinnedMsgId,
     };
 
     // Finished toJson.
@@ -6998,7 +7231,7 @@ class ChatFull extends ChatFullBase {
 
 /// Channel Full.
 ///
-/// ID: `a04e8d3a`.
+/// ID: `c4c4dd40`.
 class ChannelFull extends ChatFullBase {
   /// Channel Full constructor.
   const ChannelFull({
@@ -7070,6 +7303,7 @@ class ChannelFull extends ChatFullBase {
     this.sendPaidMessagesStars,
     this.mainTab,
     this.guardBotId,
+    this.shareTheme,
   }) : super._();
 
   /// Deserialize.
@@ -7205,6 +7439,9 @@ class ChannelFull extends ChatFullBase {
         hasMainTabField ? reader.readObject() as ProfileTabBase : null;
     final hasGuardBotIdField = (flags2 & 8388608) != 0;
     final guardBotId = hasGuardBotIdField ? reader.readInt64() : null;
+    final hasShareThemeField = (flags2 & 33554432) != 0;
+    final shareTheme =
+        hasShareThemeField ? reader.readObject() as ShareThemeBase : null;
 
     // Construct [ChannelFull] object.
     final returnValue = ChannelFull(
@@ -7276,6 +7513,7 @@ class ChannelFull extends ChatFullBase {
       sendPaidMessagesStars: sendPaidMessagesStars,
       mainTab: mainTab,
       guardBotId: guardBotId,
+      shareTheme: shareTheme,
     );
 
     // Now return the deserialized [ChannelFull].
@@ -7349,6 +7587,7 @@ class ChannelFull extends ChatFullBase {
       b21: sendPaidMessagesStars != null,
       b22: mainTab != null,
       b23: guardBotId != null,
+      b25: shareTheme != null,
     );
 
     return v;
@@ -7568,11 +7807,14 @@ class ChannelFull extends ChatFullBase {
   /// Guard Bot Id.
   final int? guardBotId;
 
+  /// Share Theme.
+  final ShareThemeBase? shareTheme;
+
   /// Serialize.
   @override
   void serialize(List<int> buffer) {
-    // Write type-id 0xa04e8d3a.
-    buffer.writeInt32(0xa04e8d3a);
+    // Write type-id 0xc4c4dd40.
+    buffer.writeInt32(0xc4c4dd40);
 
     // Write fields.
     buffer.writeInt32(flags);
@@ -7734,6 +7976,10 @@ class ChannelFull extends ChatFullBase {
     if (localGuardBotIdCopy != null) {
       buffer.writeInt64(localGuardBotIdCopy);
     }
+    final localShareThemeCopy = shareTheme;
+    if (localShareThemeCopy != null) {
+      buffer.writeObject(localShareThemeCopy);
+    }
 
     // Finished serialization.
   }
@@ -7741,7 +7987,7 @@ class ChannelFull extends ChatFullBase {
   @override
   Map<String, dynamic> toJson() {
     final returnValue = <String, dynamic>{
-      "\$hash": "a04e8d3a",
+      "\$hash": "c4c4dd40",
       "\$name": "ChannelFull",
       "flags": flags,
       "canViewParticipants": canViewParticipants,
@@ -7813,6 +8059,7 @@ class ChannelFull extends ChatFullBase {
       "sendPaidMessagesStars": sendPaidMessagesStars,
       "mainTab": mainTab,
       "guardBotId": guardBotId,
+      "shareTheme": shareTheme,
     };
 
     // Finished toJson.
@@ -11127,6 +11374,163 @@ class MessageMediaVideoStream extends MessageMediaBase {
       "flags": flags,
       "rtmpStream": rtmpStream,
       "call": call,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Message Media Widget.
+///
+/// ID: `2238f214`.
+class MessageMediaWidget extends MessageMediaBase {
+  /// Message Media Widget constructor.
+  const MessageMediaWidget({
+    required this.isCopy,
+    required this.canQuery,
+    required this.backgroundQuery,
+    required this.width,
+    required this.height,
+    required this.payload,
+    this.publicData,
+    this.publicDataHash,
+    this.chatData,
+    this.widgetId,
+  }) : super._();
+
+  /// Deserialize.
+  factory MessageMediaWidget.deserialize(BinaryReader reader) {
+    // Read [MessageMediaWidget] fields.
+    final flags = reader.readInt32();
+    final isCopy = (flags & 1) != 0;
+    final canQuery = (flags & 2) != 0;
+    final backgroundQuery = (flags & 4) != 0;
+    final width = reader.readInt32();
+    final height = reader.readInt32();
+    final payload = reader.readBytes();
+    final hasPublicDataField = (flags & 8) != 0;
+    final publicData = hasPublicDataField ? reader.readString() : null;
+    final hasPublicDataHashField = (flags & 8) != 0;
+    final publicDataHash = hasPublicDataHashField ? reader.readInt64() : null;
+    final hasChatDataField = (flags & 16) != 0;
+    final chatData = hasChatDataField ? reader.readString() : null;
+    final hasWidgetIdField = (flags & 32) != 0;
+    final widgetId = hasWidgetIdField ? reader.readInt64() : null;
+
+    // Construct [MessageMediaWidget] object.
+    final returnValue = MessageMediaWidget(
+      isCopy: isCopy,
+      canQuery: canQuery,
+      backgroundQuery: backgroundQuery,
+      width: width,
+      height: height,
+      payload: payload,
+      publicData: publicData,
+      publicDataHash: publicDataHash,
+      chatData: chatData,
+      widgetId: widgetId,
+    );
+
+    // Now return the deserialized [MessageMediaWidget].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(
+      b00: isCopy,
+      b01: canQuery,
+      b02: backgroundQuery,
+      b03: publicData != null || publicDataHash != null,
+      b04: chatData != null,
+      b05: widgetId != null,
+    );
+
+    return v;
+  }
+
+  /// is_copy: bit 0 of flags.0?true
+  final bool isCopy;
+
+  /// can_query: bit 1 of flags.1?true
+  final bool canQuery;
+
+  /// background_query: bit 2 of flags.2?true
+  final bool backgroundQuery;
+
+  /// Width.
+  ///
+  /// Field type is Int32.
+  final int width;
+
+  /// Height.
+  ///
+  /// Field type is Int32.
+  final int height;
+
+  /// Payload.
+  final Uint8List payload;
+
+  /// Public Data.
+  final String? publicData;
+
+  /// Public Data Hash.
+  final int? publicDataHash;
+
+  /// Chat Data.
+  final String? chatData;
+
+  /// Widget Id.
+  final int? widgetId;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x2238f214.
+    buffer.writeInt32(0x2238f214);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt32(width);
+    buffer.writeInt32(height);
+    buffer.writeBytes(payload);
+    final localPublicDataCopy = publicData;
+    if (localPublicDataCopy != null) {
+      buffer.writeString(localPublicDataCopy);
+    }
+    final localPublicDataHashCopy = publicDataHash;
+    if (localPublicDataHashCopy != null) {
+      buffer.writeInt64(localPublicDataHashCopy);
+    }
+    final localChatDataCopy = chatData;
+    if (localChatDataCopy != null) {
+      buffer.writeString(localChatDataCopy);
+    }
+    final localWidgetIdCopy = widgetId;
+    if (localWidgetIdCopy != null) {
+      buffer.writeInt64(localWidgetIdCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "2238f214",
+      "\$name": "MessageMediaWidget",
+      "flags": flags,
+      "isCopy": isCopy,
+      "canQuery": canQuery,
+      "backgroundQuery": backgroundQuery,
+      "width": width,
+      "height": height,
+      "payload": payload,
+      "publicData": publicData,
+      "publicDataHash": publicDataHash,
+      "chatData": chatData,
+      "widgetId": widgetId,
     };
 
     // Finished toJson.
@@ -16378,6 +16782,45 @@ class MessageActionWalletTonConnectRequest extends MessageActionBase {
   }
 }
 
+/// Message Action No Paid Messages Token Used.
+///
+/// ID: `c1d2f1c6`.
+class MessageActionNoPaidMessagesTokenUsed extends MessageActionBase {
+  /// Message Action No Paid Messages Token Used constructor.
+  const MessageActionNoPaidMessagesTokenUsed() : super._();
+
+  /// Deserialize.
+  factory MessageActionNoPaidMessagesTokenUsed.deserialize(
+    BinaryReader reader,
+  ) {
+    // Construct [MessageActionNoPaidMessagesTokenUsed] object.
+    final returnValue = MessageActionNoPaidMessagesTokenUsed();
+
+    // Now return the deserialized [MessageActionNoPaidMessagesTokenUsed].
+    return returnValue;
+  }
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xc1d2f1c6.
+    buffer.writeInt32(0xc1d2f1c6);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "c1d2f1c6",
+      "\$name": "MessageActionNoPaidMessagesTokenUsed",
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
 /// Dialog.
 ///
 /// ID: `fc89f7f3`.
@@ -19444,7 +19887,7 @@ class InputReportReasonPersonalDetails extends ReportReasonBase {
 
 /// User Full.
 ///
-/// ID: `06cbe645`.
+/// ID: `b90c2afd`.
 class UserFull extends UserFullBase {
   /// User Full constructor.
   const UserFull({
@@ -19506,6 +19949,8 @@ class UserFull extends UserFullBase {
     this.savedMusic,
     this.note,
     this.botManagerId,
+    this.walletCard,
+    this.shareTheme,
   }) : super._();
 
   /// Deserialize.
@@ -19641,6 +20086,12 @@ class UserFull extends UserFullBase {
         hasNoteField ? reader.readObject() as TextWithEntitiesBase : null;
     final hasBotManagerIdField = (flags2 & 33554432) != 0;
     final botManagerId = hasBotManagerIdField ? reader.readInt64() : null;
+    final hasWalletCardField = (flags2 & 524288) != 0;
+    final walletCard =
+        hasWalletCardField ? reader.readObject() as WalletCardBase : null;
+    final hasShareThemeField = (flags2 & 134217728) != 0;
+    final shareTheme =
+        hasShareThemeField ? reader.readObject() as ShareThemeBase : null;
 
     // Construct [UserFull] object.
     final returnValue = UserFull(
@@ -19702,6 +20153,8 @@ class UserFull extends UserFullBase {
       savedMusic: savedMusic,
       note: note,
       botManagerId: botManagerId,
+      walletCard: walletCard,
+      shareTheme: shareTheme,
     );
 
     // Now return the deserialized [UserFull].
@@ -19771,6 +20224,8 @@ class UserFull extends UserFullBase {
       b21: savedMusic != null,
       b22: note != null,
       b25: botManagerId != null,
+      b19: walletCard != null,
+      b27: shareTheme != null,
     );
 
     return v;
@@ -19954,11 +20409,17 @@ class UserFull extends UserFullBase {
   /// Bot Manager Id.
   final int? botManagerId;
 
+  /// Wallet Card.
+  final WalletCardBase? walletCard;
+
+  /// Share Theme.
+  final ShareThemeBase? shareTheme;
+
   /// Serialize.
   @override
   void serialize(List<int> buffer) {
-    // Write type-id 0x06cbe645.
-    buffer.writeInt32(0x06cbe645);
+    // Write type-id 0xb90c2afd.
+    buffer.writeInt32(0xb90c2afd);
 
     // Write fields.
     buffer.writeInt32(flags);
@@ -20103,6 +20564,14 @@ class UserFull extends UserFullBase {
     if (localBotManagerIdCopy != null) {
       buffer.writeInt64(localBotManagerIdCopy);
     }
+    final localWalletCardCopy = walletCard;
+    if (localWalletCardCopy != null) {
+      buffer.writeObject(localWalletCardCopy);
+    }
+    final localShareThemeCopy = shareTheme;
+    if (localShareThemeCopy != null) {
+      buffer.writeObject(localShareThemeCopy);
+    }
 
     // Finished serialization.
   }
@@ -20110,7 +20579,7 @@ class UserFull extends UserFullBase {
   @override
   Map<String, dynamic> toJson() {
     final returnValue = <String, dynamic>{
-      "\$hash": "06cbe645",
+      "\$hash": "b90c2afd",
       "\$name": "UserFull",
       "flags": flags,
       "blocked": blocked,
@@ -20172,6 +20641,8 @@ class UserFull extends UserFullBase {
       "savedMusic": savedMusic,
       "note": note,
       "botManagerId": botManagerId,
+      "walletCard": walletCard,
+      "shareTheme": shareTheme,
     };
 
     // Finished toJson.
@@ -33943,6 +34414,738 @@ class UpdateWalletTonConnectPendingDisconnect extends UpdateBase {
       "\$hash": "d1ee8199",
       "\$name": "UpdateWalletTonConnectPendingDisconnect",
       "sessionIds": sessionIds,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Update Edit Forum Topic.
+///
+/// ID: `2366665c`.
+class UpdateEditForumTopic extends UpdateBase {
+  /// Update Edit Forum Topic constructor.
+  const UpdateEditForumTopic({
+    required this.peer,
+    required this.topicId,
+    this.title,
+    this.iconEmojiId,
+    this.closed,
+    this.hidden,
+  }) : super._();
+
+  /// Deserialize.
+  factory UpdateEditForumTopic.deserialize(BinaryReader reader) {
+    // Read [UpdateEditForumTopic] fields.
+    final flags = reader.readInt32();
+    final peer = reader.readObject() as PeerBase;
+    final topicId = reader.readInt32();
+    final hasTitleField = (flags & 1) != 0;
+    final title = hasTitleField ? reader.readString() : null;
+    final hasIconEmojiIdField = (flags & 2) != 0;
+    final iconEmojiId = hasIconEmojiIdField ? reader.readInt64() : null;
+    final closed = (flags & 4) != 0 ? reader.readBool() : null;
+    final hidden = (flags & 8) != 0 ? reader.readBool() : null;
+
+    // Construct [UpdateEditForumTopic] object.
+    final returnValue = UpdateEditForumTopic(
+      peer: peer,
+      topicId: topicId,
+      title: title,
+      iconEmojiId: iconEmojiId,
+      closed: closed,
+      hidden: hidden,
+    );
+
+    // Now return the deserialized [UpdateEditForumTopic].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(
+      b00: title != null,
+      b01: iconEmojiId != null,
+      b02: (closed != null),
+      b03: (hidden != null),
+    );
+
+    return v;
+  }
+
+  /// Peer.
+  final PeerBase peer;
+
+  /// Topic Id.
+  ///
+  /// Field type is Int32.
+  final int topicId;
+
+  /// Title.
+  final String? title;
+
+  /// Icon Emoji Id.
+  final int? iconEmojiId;
+
+  /// closed: bit 2 of flags.2?Bool
+  final bool? closed;
+
+  /// hidden: bit 3 of flags.3?Bool
+  final bool? hidden;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x2366665c.
+    buffer.writeInt32(0x2366665c);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeObject(peer);
+    buffer.writeInt32(topicId);
+    final localTitleCopy = title;
+    if (localTitleCopy != null) {
+      buffer.writeString(localTitleCopy);
+    }
+    final localIconEmojiIdCopy = iconEmojiId;
+    if (localIconEmojiIdCopy != null) {
+      buffer.writeInt64(localIconEmojiIdCopy);
+    }
+    final localClosedCopy = closed;
+    if (localClosedCopy != null) {
+      buffer.writeBool(localClosedCopy);
+    }
+    final localHiddenCopy = hidden;
+    if (localHiddenCopy != null) {
+      buffer.writeBool(localHiddenCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "2366665c",
+      "\$name": "UpdateEditForumTopic",
+      "flags": flags,
+      "peer": peer,
+      "topicId": topicId,
+      "title": title,
+      "iconEmojiId": iconEmojiId,
+      "closed": closed,
+      "hidden": hidden,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Update Bot Widget Query.
+///
+/// ID: `b373fe68`.
+class UpdateBotWidgetQuery extends UpdateBase {
+  /// Update Bot Widget Query constructor.
+  const UpdateBotWidgetQuery({
+    required this.queryId,
+    required this.queryType,
+    required this.userId,
+    required this.peer,
+    required this.msgId,
+    required this.chatInstance,
+    required this.chatType,
+    required this.data,
+    this.widgetId,
+    this.walletCard,
+  }) : super._();
+
+  /// Deserialize.
+  factory UpdateBotWidgetQuery.deserialize(BinaryReader reader) {
+    // Read [UpdateBotWidgetQuery] fields.
+    final flags = reader.readInt32();
+    final queryId = reader.readInt64();
+    final queryType = reader.readObject() as WidgetQueryTypeBase;
+    final userId = reader.readInt64();
+    final peer = reader.readObject() as PeerBase;
+    final msgId = reader.readInt32();
+    final chatInstance = reader.readInt64();
+    final chatType = reader.readString();
+    final data = reader.readBytes();
+    final hasWidgetIdField = (flags & 1) != 0;
+    final widgetId = hasWidgetIdField ? reader.readInt64() : null;
+    final hasWalletCardField = (flags & 2) != 0;
+    final walletCard =
+        hasWalletCardField ? reader.readObject() as WalletCardBase : null;
+
+    // Construct [UpdateBotWidgetQuery] object.
+    final returnValue = UpdateBotWidgetQuery(
+      queryId: queryId,
+      queryType: queryType,
+      userId: userId,
+      peer: peer,
+      msgId: msgId,
+      chatInstance: chatInstance,
+      chatType: chatType,
+      data: data,
+      widgetId: widgetId,
+      walletCard: walletCard,
+    );
+
+    // Now return the deserialized [UpdateBotWidgetQuery].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: widgetId != null, b01: walletCard != null);
+
+    return v;
+  }
+
+  /// Query Id.
+  ///
+  /// Field type is Int64.
+  final int queryId;
+
+  /// Query Type.
+  final WidgetQueryTypeBase queryType;
+
+  /// User Id.
+  ///
+  /// Field type is Int64.
+  final int userId;
+
+  /// Peer.
+  final PeerBase peer;
+
+  /// Msg Id.
+  ///
+  /// Field type is Int32.
+  final int msgId;
+
+  /// Chat Instance.
+  ///
+  /// Field type is Int64.
+  final int chatInstance;
+
+  /// Chat Type.
+  final String chatType;
+
+  /// Data.
+  final Uint8List data;
+
+  /// Widget Id.
+  final int? widgetId;
+
+  /// Wallet Card.
+  final WalletCardBase? walletCard;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xb373fe68.
+    buffer.writeInt32(0xb373fe68);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt64(queryId);
+    buffer.writeObject(queryType);
+    buffer.writeInt64(userId);
+    buffer.writeObject(peer);
+    buffer.writeInt32(msgId);
+    buffer.writeInt64(chatInstance);
+    buffer.writeString(chatType);
+    buffer.writeBytes(data);
+    final localWidgetIdCopy = widgetId;
+    if (localWidgetIdCopy != null) {
+      buffer.writeInt64(localWidgetIdCopy);
+    }
+    final localWalletCardCopy = walletCard;
+    if (localWalletCardCopy != null) {
+      buffer.writeObject(localWalletCardCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "b373fe68",
+      "\$name": "UpdateBotWidgetQuery",
+      "flags": flags,
+      "queryId": queryId,
+      "queryType": queryType,
+      "userId": userId,
+      "peer": peer,
+      "msgId": msgId,
+      "chatInstance": chatInstance,
+      "chatType": chatType,
+      "data": data,
+      "widgetId": widgetId,
+      "walletCard": walletCard,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Update Inline Bot Widget Query.
+///
+/// ID: `a5f07e08`.
+class UpdateInlineBotWidgetQuery extends UpdateBase {
+  /// Update Inline Bot Widget Query constructor.
+  const UpdateInlineBotWidgetQuery({
+    required this.queryId,
+    required this.queryType,
+    required this.userId,
+    required this.inlineMessageId,
+    required this.chatInstance,
+    required this.chatType,
+    required this.data,
+    this.widgetId,
+    this.walletCard,
+  }) : super._();
+
+  /// Deserialize.
+  factory UpdateInlineBotWidgetQuery.deserialize(BinaryReader reader) {
+    // Read [UpdateInlineBotWidgetQuery] fields.
+    final flags = reader.readInt32();
+    final queryId = reader.readInt64();
+    final queryType = reader.readObject() as WidgetQueryTypeBase;
+    final userId = reader.readInt64();
+    final inlineMessageId = reader.readObject() as InputBotInlineMessageIDBase;
+    final chatInstance = reader.readInt64();
+    final chatType = reader.readString();
+    final data = reader.readBytes();
+    final hasWidgetIdField = (flags & 1) != 0;
+    final widgetId = hasWidgetIdField ? reader.readInt64() : null;
+    final hasWalletCardField = (flags & 2) != 0;
+    final walletCard =
+        hasWalletCardField ? reader.readObject() as WalletCardBase : null;
+
+    // Construct [UpdateInlineBotWidgetQuery] object.
+    final returnValue = UpdateInlineBotWidgetQuery(
+      queryId: queryId,
+      queryType: queryType,
+      userId: userId,
+      inlineMessageId: inlineMessageId,
+      chatInstance: chatInstance,
+      chatType: chatType,
+      data: data,
+      widgetId: widgetId,
+      walletCard: walletCard,
+    );
+
+    // Now return the deserialized [UpdateInlineBotWidgetQuery].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: widgetId != null, b01: walletCard != null);
+
+    return v;
+  }
+
+  /// Query Id.
+  ///
+  /// Field type is Int64.
+  final int queryId;
+
+  /// Query Type.
+  final WidgetQueryTypeBase queryType;
+
+  /// User Id.
+  ///
+  /// Field type is Int64.
+  final int userId;
+
+  /// Inline Message Id.
+  final InputBotInlineMessageIDBase inlineMessageId;
+
+  /// Chat Instance.
+  ///
+  /// Field type is Int64.
+  final int chatInstance;
+
+  /// Chat Type.
+  final String chatType;
+
+  /// Data.
+  final Uint8List data;
+
+  /// Widget Id.
+  final int? widgetId;
+
+  /// Wallet Card.
+  final WalletCardBase? walletCard;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xa5f07e08.
+    buffer.writeInt32(0xa5f07e08);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt64(queryId);
+    buffer.writeObject(queryType);
+    buffer.writeInt64(userId);
+    buffer.writeObject(inlineMessageId);
+    buffer.writeInt64(chatInstance);
+    buffer.writeString(chatType);
+    buffer.writeBytes(data);
+    final localWidgetIdCopy = widgetId;
+    if (localWidgetIdCopy != null) {
+      buffer.writeInt64(localWidgetIdCopy);
+    }
+    final localWalletCardCopy = walletCard;
+    if (localWalletCardCopy != null) {
+      buffer.writeObject(localWalletCardCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "a5f07e08",
+      "\$name": "UpdateInlineBotWidgetQuery",
+      "flags": flags,
+      "queryId": queryId,
+      "queryType": queryType,
+      "userId": userId,
+      "inlineMessageId": inlineMessageId,
+      "chatInstance": chatInstance,
+      "chatType": chatType,
+      "data": data,
+      "widgetId": widgetId,
+      "walletCard": walletCard,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Update Bot Widget Copy Query.
+///
+/// ID: `fa89bef7`.
+class UpdateBotWidgetCopyQuery extends UpdateBase {
+  /// Update Bot Widget Copy Query constructor.
+  const UpdateBotWidgetCopyQuery({
+    required this.queryId,
+    required this.queryType,
+    required this.userId,
+    required this.data,
+    required this.widgetId,
+    this.walletCard,
+  }) : super._();
+
+  /// Deserialize.
+  factory UpdateBotWidgetCopyQuery.deserialize(BinaryReader reader) {
+    // Read [UpdateBotWidgetCopyQuery] fields.
+    final flags = reader.readInt32();
+    final queryId = reader.readInt64();
+    final queryType = reader.readObject() as WidgetQueryTypeBase;
+    final userId = reader.readInt64();
+    final data = reader.readBytes();
+    final widgetId = reader.readInt64();
+    final hasWalletCardField = (flags & 2) != 0;
+    final walletCard =
+        hasWalletCardField ? reader.readObject() as WalletCardBase : null;
+
+    // Construct [UpdateBotWidgetCopyQuery] object.
+    final returnValue = UpdateBotWidgetCopyQuery(
+      queryId: queryId,
+      queryType: queryType,
+      userId: userId,
+      data: data,
+      widgetId: widgetId,
+      walletCard: walletCard,
+    );
+
+    // Now return the deserialized [UpdateBotWidgetCopyQuery].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b01: walletCard != null);
+
+    return v;
+  }
+
+  /// Query Id.
+  ///
+  /// Field type is Int64.
+  final int queryId;
+
+  /// Query Type.
+  final WidgetQueryTypeBase queryType;
+
+  /// User Id.
+  ///
+  /// Field type is Int64.
+  final int userId;
+
+  /// Data.
+  final Uint8List data;
+
+  /// Widget Id.
+  ///
+  /// Field type is Int64.
+  final int widgetId;
+
+  /// Wallet Card.
+  final WalletCardBase? walletCard;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xfa89bef7.
+    buffer.writeInt32(0xfa89bef7);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt64(queryId);
+    buffer.writeObject(queryType);
+    buffer.writeInt64(userId);
+    buffer.writeBytes(data);
+    buffer.writeInt64(widgetId);
+    final localWalletCardCopy = walletCard;
+    if (localWalletCardCopy != null) {
+      buffer.writeObject(localWalletCardCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "fa89bef7",
+      "\$name": "UpdateBotWidgetCopyQuery",
+      "flags": flags,
+      "queryId": queryId,
+      "queryType": queryType,
+      "userId": userId,
+      "data": data,
+      "widgetId": widgetId,
+      "walletCard": walletCard,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Update Message Widget Data.
+///
+/// ID: `bbb078dd`.
+class UpdateMessageWidgetData extends UpdateBase {
+  /// Update Message Widget Data constructor.
+  const UpdateMessageWidgetData({
+    required this.peer,
+    required this.msgId,
+    this.publicData,
+    this.publicDataHash,
+    this.chatData,
+    required this.pts,
+    required this.ptsCount,
+  }) : super._();
+
+  /// Deserialize.
+  factory UpdateMessageWidgetData.deserialize(BinaryReader reader) {
+    // Read [UpdateMessageWidgetData] fields.
+    final flags = reader.readInt32();
+    final peer = reader.readObject() as PeerBase;
+    final msgId = reader.readInt32();
+    final hasPublicDataField = (flags & 1) != 0;
+    final publicData = hasPublicDataField ? reader.readString() : null;
+    final hasPublicDataHashField = (flags & 1) != 0;
+    final publicDataHash = hasPublicDataHashField ? reader.readInt64() : null;
+    final hasChatDataField = (flags & 2) != 0;
+    final chatData = hasChatDataField ? reader.readString() : null;
+    final pts = reader.readInt32();
+    final ptsCount = reader.readInt32();
+
+    // Construct [UpdateMessageWidgetData] object.
+    final returnValue = UpdateMessageWidgetData(
+      peer: peer,
+      msgId: msgId,
+      publicData: publicData,
+      publicDataHash: publicDataHash,
+      chatData: chatData,
+      pts: pts,
+      ptsCount: ptsCount,
+    );
+
+    // Now return the deserialized [UpdateMessageWidgetData].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(
+      b00: publicData != null || publicDataHash != null,
+      b01: chatData != null,
+    );
+
+    return v;
+  }
+
+  /// Peer.
+  final PeerBase peer;
+
+  /// Msg Id.
+  ///
+  /// Field type is Int32.
+  final int msgId;
+
+  /// Public Data.
+  final String? publicData;
+
+  /// Public Data Hash.
+  final int? publicDataHash;
+
+  /// Chat Data.
+  final String? chatData;
+
+  /// Pts.
+  ///
+  /// Field type is Int32.
+  final int pts;
+
+  /// Pts Count.
+  ///
+  /// Field type is Int32.
+  final int ptsCount;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xbbb078dd.
+    buffer.writeInt32(0xbbb078dd);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeObject(peer);
+    buffer.writeInt32(msgId);
+    final localPublicDataCopy = publicData;
+    if (localPublicDataCopy != null) {
+      buffer.writeString(localPublicDataCopy);
+    }
+    final localPublicDataHashCopy = publicDataHash;
+    if (localPublicDataHashCopy != null) {
+      buffer.writeInt64(localPublicDataHashCopy);
+    }
+    final localChatDataCopy = chatData;
+    if (localChatDataCopy != null) {
+      buffer.writeString(localChatDataCopy);
+    }
+    buffer.writeInt32(pts);
+    buffer.writeInt32(ptsCount);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "bbb078dd",
+      "\$name": "UpdateMessageWidgetData",
+      "flags": flags,
+      "peer": peer,
+      "msgId": msgId,
+      "publicData": publicData,
+      "publicDataHash": publicDataHash,
+      "chatData": chatData,
+      "pts": pts,
+      "ptsCount": ptsCount,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Update Transcribed Audio File.
+///
+/// ID: `734c2e7b`.
+class UpdateTranscribedAudioFile extends UpdateBase {
+  /// Update Transcribed Audio File constructor.
+  const UpdateTranscribedAudioFile({
+    required this.pending,
+    required this.transcriptionId,
+    required this.text,
+  }) : super._();
+
+  /// Deserialize.
+  factory UpdateTranscribedAudioFile.deserialize(BinaryReader reader) {
+    // Read [UpdateTranscribedAudioFile] fields.
+    final flags = reader.readInt32();
+    final pending = (flags & 1) != 0;
+    final transcriptionId = reader.readInt64();
+    final text = reader.readString();
+
+    // Construct [UpdateTranscribedAudioFile] object.
+    final returnValue = UpdateTranscribedAudioFile(
+      pending: pending,
+      transcriptionId: transcriptionId,
+      text: text,
+    );
+
+    // Now return the deserialized [UpdateTranscribedAudioFile].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: pending);
+
+    return v;
+  }
+
+  /// pending: bit 0 of flags.0?true
+  final bool pending;
+
+  /// Transcription Id.
+  ///
+  /// Field type is Int64.
+  final int transcriptionId;
+
+  /// Text.
+  final String text;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x734c2e7b.
+    buffer.writeInt32(0x734c2e7b);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt64(transcriptionId);
+    buffer.writeString(text);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "734c2e7b",
+      "\$name": "UpdateTranscribedAudioFile",
+      "flags": flags,
+      "pending": pending,
+      "transcriptionId": transcriptionId,
+      "text": text,
     };
 
     // Finished toJson.
@@ -50575,6 +51778,295 @@ class InputBotInlineMessageRichMessage extends InputBotInlineMessageBase {
   }
 }
 
+/// Input Bot Inline Message Widget.
+///
+/// ID: `f597a3f0`.
+class InputBotInlineMessageWidget extends InputBotInlineMessageBase {
+  /// Input Bot Inline Message Widget constructor.
+  const InputBotInlineMessageWidget({
+    required this.allowQueries,
+    required this.sharedWidget,
+    required this.invertMedia,
+    required this.width,
+    required this.height,
+    required this.html,
+    this.publicData,
+    this.chatData,
+    this.replyMarkup,
+    required this.message,
+    this.entities,
+  }) : super._();
+
+  /// Deserialize.
+  factory InputBotInlineMessageWidget.deserialize(BinaryReader reader) {
+    // Read [InputBotInlineMessageWidget] fields.
+    final flags = reader.readInt32();
+    final allowQueries = (flags & 1) != 0;
+    final sharedWidget = (flags & 2) != 0;
+    final invertMedia = (flags & 64) != 0;
+    final width = reader.readInt32();
+    final height = reader.readInt32();
+    final html = reader.readString();
+    final hasPublicDataField = (flags & 4) != 0;
+    final publicData = hasPublicDataField ? reader.readString() : null;
+    final hasChatDataField = (flags & 8) != 0;
+    final chatData = hasChatDataField ? reader.readString() : null;
+    final hasReplyMarkupField = (flags & 16) != 0;
+    final replyMarkup =
+        hasReplyMarkupField ? reader.readObject() as ReplyMarkupBase : null;
+    final message = reader.readString();
+    final hasEntitiesField = (flags & 32) != 0;
+    final entities =
+        hasEntitiesField ? reader.readVectorObject<MessageEntityBase>() : null;
+
+    // Construct [InputBotInlineMessageWidget] object.
+    final returnValue = InputBotInlineMessageWidget(
+      allowQueries: allowQueries,
+      sharedWidget: sharedWidget,
+      invertMedia: invertMedia,
+      width: width,
+      height: height,
+      html: html,
+      publicData: publicData,
+      chatData: chatData,
+      replyMarkup: replyMarkup,
+      message: message,
+      entities: entities?.items,
+    );
+
+    // Now return the deserialized [InputBotInlineMessageWidget].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(
+      b00: allowQueries,
+      b01: sharedWidget,
+      b06: invertMedia,
+      b02: publicData != null,
+      b03: chatData != null,
+      b04: replyMarkup != null,
+      b05: entities != null,
+    );
+
+    return v;
+  }
+
+  /// allow_queries: bit 0 of flags.0?true
+  final bool allowQueries;
+
+  /// shared_widget: bit 1 of flags.1?true
+  final bool sharedWidget;
+
+  /// invert_media: bit 6 of flags.6?true
+  final bool invertMedia;
+
+  /// Width.
+  ///
+  /// Field type is Int32.
+  final int width;
+
+  /// Height.
+  ///
+  /// Field type is Int32.
+  final int height;
+
+  /// Html.
+  final String html;
+
+  /// Public Data.
+  final String? publicData;
+
+  /// Chat Data.
+  final String? chatData;
+
+  /// Reply Markup.
+  final ReplyMarkupBase? replyMarkup;
+
+  /// Message.
+  final String message;
+
+  /// Entities.
+  final List<MessageEntityBase>? entities;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xf597a3f0.
+    buffer.writeInt32(0xf597a3f0);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt32(width);
+    buffer.writeInt32(height);
+    buffer.writeString(html);
+    final localPublicDataCopy = publicData;
+    if (localPublicDataCopy != null) {
+      buffer.writeString(localPublicDataCopy);
+    }
+    final localChatDataCopy = chatData;
+    if (localChatDataCopy != null) {
+      buffer.writeString(localChatDataCopy);
+    }
+    final localReplyMarkupCopy = replyMarkup;
+    if (localReplyMarkupCopy != null) {
+      buffer.writeObject(localReplyMarkupCopy);
+    }
+    buffer.writeString(message);
+    final localEntitiesCopy = entities;
+    if (localEntitiesCopy != null) {
+      buffer.writeVectorObject(localEntitiesCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "f597a3f0",
+      "\$name": "InputBotInlineMessageWidget",
+      "flags": flags,
+      "allowQueries": allowQueries,
+      "sharedWidget": sharedWidget,
+      "invertMedia": invertMedia,
+      "width": width,
+      "height": height,
+      "html": html,
+      "publicData": publicData,
+      "chatData": chatData,
+      "replyMarkup": replyMarkup,
+      "message": message,
+      "entities": entities,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Input Bot Inline Message Widget Id.
+///
+/// ID: `fe8b792b`.
+class InputBotInlineMessageWidgetId extends InputBotInlineMessageBase {
+  /// Input Bot Inline Message Widget Id constructor.
+  const InputBotInlineMessageWidgetId({
+    required this.invertMedia,
+    required this.widgetId,
+    this.chatData,
+    this.replyMarkup,
+    required this.message,
+    this.entities,
+  }) : super._();
+
+  /// Deserialize.
+  factory InputBotInlineMessageWidgetId.deserialize(BinaryReader reader) {
+    // Read [InputBotInlineMessageWidgetId] fields.
+    final flags = reader.readInt32();
+    final invertMedia = (flags & 8) != 0;
+    final widgetId = reader.readInt64();
+    final hasChatDataField = (flags & 1) != 0;
+    final chatData = hasChatDataField ? reader.readString() : null;
+    final hasReplyMarkupField = (flags & 2) != 0;
+    final replyMarkup =
+        hasReplyMarkupField ? reader.readObject() as ReplyMarkupBase : null;
+    final message = reader.readString();
+    final hasEntitiesField = (flags & 4) != 0;
+    final entities =
+        hasEntitiesField ? reader.readVectorObject<MessageEntityBase>() : null;
+
+    // Construct [InputBotInlineMessageWidgetId] object.
+    final returnValue = InputBotInlineMessageWidgetId(
+      invertMedia: invertMedia,
+      widgetId: widgetId,
+      chatData: chatData,
+      replyMarkup: replyMarkup,
+      message: message,
+      entities: entities?.items,
+    );
+
+    // Now return the deserialized [InputBotInlineMessageWidgetId].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(
+      b03: invertMedia,
+      b00: chatData != null,
+      b01: replyMarkup != null,
+      b02: entities != null,
+    );
+
+    return v;
+  }
+
+  /// invert_media: bit 3 of flags.3?true
+  final bool invertMedia;
+
+  /// Widget Id.
+  ///
+  /// Field type is Int64.
+  final int widgetId;
+
+  /// Chat Data.
+  final String? chatData;
+
+  /// Reply Markup.
+  final ReplyMarkupBase? replyMarkup;
+
+  /// Message.
+  final String message;
+
+  /// Entities.
+  final List<MessageEntityBase>? entities;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xfe8b792b.
+    buffer.writeInt32(0xfe8b792b);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt64(widgetId);
+    final localChatDataCopy = chatData;
+    if (localChatDataCopy != null) {
+      buffer.writeString(localChatDataCopy);
+    }
+    final localReplyMarkupCopy = replyMarkup;
+    if (localReplyMarkupCopy != null) {
+      buffer.writeObject(localReplyMarkupCopy);
+    }
+    buffer.writeString(message);
+    final localEntitiesCopy = entities;
+    if (localEntitiesCopy != null) {
+      buffer.writeVectorObject(localEntitiesCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "fe8b792b",
+      "\$name": "InputBotInlineMessageWidgetId",
+      "flags": flags,
+      "invertMedia": invertMedia,
+      "widgetId": widgetId,
+      "chatData": chatData,
+      "replyMarkup": replyMarkup,
+      "message": message,
+      "entities": entities,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
 /// Input Bot Inline Result.
 ///
 /// ID: `88bf9319`.
@@ -51839,6 +53331,183 @@ class BotInlineMessageRichMessage extends BotInlineMessageBase {
       "flags": flags,
       "replyMarkup": replyMarkup,
       "richMessage": richMessage,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Bot Inline Message Widget.
+///
+/// ID: `baa17834`.
+class BotInlineMessageWidget extends BotInlineMessageBase {
+  /// Bot Inline Message Widget constructor.
+  const BotInlineMessageWidget({
+    required this.invertMedia,
+    required this.width,
+    required this.height,
+    required this.payload,
+    this.publicData,
+    this.publicDataHash,
+    this.chatData,
+    this.replyMarkup,
+    this.widgetId,
+    required this.message,
+    this.entities,
+  }) : super._();
+
+  /// Deserialize.
+  factory BotInlineMessageWidget.deserialize(BinaryReader reader) {
+    // Read [BotInlineMessageWidget] fields.
+    final flags = reader.readInt32();
+    final invertMedia = (flags & 32) != 0;
+    final width = reader.readInt32();
+    final height = reader.readInt32();
+    final payload = reader.readBytes();
+    final hasPublicDataField = (flags & 1) != 0;
+    final publicData = hasPublicDataField ? reader.readString() : null;
+    final hasPublicDataHashField = (flags & 1) != 0;
+    final publicDataHash = hasPublicDataHashField ? reader.readInt64() : null;
+    final hasChatDataField = (flags & 2) != 0;
+    final chatData = hasChatDataField ? reader.readString() : null;
+    final hasReplyMarkupField = (flags & 4) != 0;
+    final replyMarkup =
+        hasReplyMarkupField ? reader.readObject() as ReplyMarkupBase : null;
+    final hasWidgetIdField = (flags & 8) != 0;
+    final widgetId = hasWidgetIdField ? reader.readInt64() : null;
+    final message = reader.readString();
+    final hasEntitiesField = (flags & 16) != 0;
+    final entities =
+        hasEntitiesField ? reader.readVectorObject<MessageEntityBase>() : null;
+
+    // Construct [BotInlineMessageWidget] object.
+    final returnValue = BotInlineMessageWidget(
+      invertMedia: invertMedia,
+      width: width,
+      height: height,
+      payload: payload,
+      publicData: publicData,
+      publicDataHash: publicDataHash,
+      chatData: chatData,
+      replyMarkup: replyMarkup,
+      widgetId: widgetId,
+      message: message,
+      entities: entities?.items,
+    );
+
+    // Now return the deserialized [BotInlineMessageWidget].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(
+      b05: invertMedia,
+      b00: publicData != null || publicDataHash != null,
+      b01: chatData != null,
+      b02: replyMarkup != null,
+      b03: widgetId != null,
+      b04: entities != null,
+    );
+
+    return v;
+  }
+
+  /// invert_media: bit 5 of flags.5?true
+  final bool invertMedia;
+
+  /// Width.
+  ///
+  /// Field type is Int32.
+  final int width;
+
+  /// Height.
+  ///
+  /// Field type is Int32.
+  final int height;
+
+  /// Payload.
+  final Uint8List payload;
+
+  /// Public Data.
+  final String? publicData;
+
+  /// Public Data Hash.
+  final int? publicDataHash;
+
+  /// Chat Data.
+  final String? chatData;
+
+  /// Reply Markup.
+  final ReplyMarkupBase? replyMarkup;
+
+  /// Widget Id.
+  final int? widgetId;
+
+  /// Message.
+  final String message;
+
+  /// Entities.
+  final List<MessageEntityBase>? entities;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xbaa17834.
+    buffer.writeInt32(0xbaa17834);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt32(width);
+    buffer.writeInt32(height);
+    buffer.writeBytes(payload);
+    final localPublicDataCopy = publicData;
+    if (localPublicDataCopy != null) {
+      buffer.writeString(localPublicDataCopy);
+    }
+    final localPublicDataHashCopy = publicDataHash;
+    if (localPublicDataHashCopy != null) {
+      buffer.writeInt64(localPublicDataHashCopy);
+    }
+    final localChatDataCopy = chatData;
+    if (localChatDataCopy != null) {
+      buffer.writeString(localChatDataCopy);
+    }
+    final localReplyMarkupCopy = replyMarkup;
+    if (localReplyMarkupCopy != null) {
+      buffer.writeObject(localReplyMarkupCopy);
+    }
+    final localWidgetIdCopy = widgetId;
+    if (localWidgetIdCopy != null) {
+      buffer.writeInt64(localWidgetIdCopy);
+    }
+    buffer.writeString(message);
+    final localEntitiesCopy = entities;
+    if (localEntitiesCopy != null) {
+      buffer.writeVectorObject(localEntitiesCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "baa17834",
+      "\$name": "BotInlineMessageWidget",
+      "flags": flags,
+      "invertMedia": invertMedia,
+      "width": width,
+      "height": height,
+      "payload": payload,
+      "publicData": publicData,
+      "publicDataHash": publicDataHash,
+      "chatData": chatData,
+      "replyMarkup": replyMarkup,
+      "widgetId": widgetId,
+      "message": message,
+      "entities": entities,
     };
 
     // Finished toJson.
@@ -76719,7 +78388,7 @@ class MessagesSearchCounter extends MessagesSearchCounterBase {
 
 /// Url Auth Result Request.
 ///
-/// ID: `3cd623ec`.
+/// ID: `bdca6167`.
 class UrlAuthResultRequest extends UrlAuthResultBase {
   /// Url Auth Result Request constructor.
   const UrlAuthResultRequest({
@@ -76727,6 +78396,7 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
     required this.requestPhoneNumber,
     required this.matchCodesFirst,
     required this.isApp,
+    required this.requestWallet,
     required this.bot,
     required this.domain,
     this.browser,
@@ -76736,6 +78406,8 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
     this.matchCodes,
     this.userIdHint,
     this.verifiedAppName,
+    this.tcSessionId,
+    this.tcClientId,
   }) : super._();
 
   /// Deserialize.
@@ -76746,6 +78418,7 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
     final requestPhoneNumber = (flags & 2) != 0;
     final matchCodesFirst = (flags & 32) != 0;
     final isApp = (flags & 64) != 0;
+    final requestWallet = (flags & 256) != 0;
     final bot = reader.readObject() as UserBase;
     final domain = reader.readString();
     final hasBrowserField = (flags & 4) != 0;
@@ -76763,6 +78436,10 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
     final hasVerifiedAppNameField = (flags & 128) != 0;
     final verifiedAppName =
         hasVerifiedAppNameField ? reader.readString() : null;
+    final hasTcSessionIdField = (flags & 512) != 0;
+    final tcSessionId = hasTcSessionIdField ? reader.readInt64() : null;
+    final hasTcClientIdField = (flags & 1024) != 0;
+    final tcClientId = hasTcClientIdField ? reader.readString() : null;
 
     // Construct [UrlAuthResultRequest] object.
     final returnValue = UrlAuthResultRequest(
@@ -76770,6 +78447,7 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
       requestPhoneNumber: requestPhoneNumber,
       matchCodesFirst: matchCodesFirst,
       isApp: isApp,
+      requestWallet: requestWallet,
       bot: bot,
       domain: domain,
       browser: browser,
@@ -76779,6 +78457,8 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
       matchCodes: matchCodes?.items,
       userIdHint: userIdHint,
       verifiedAppName: verifiedAppName,
+      tcSessionId: tcSessionId,
+      tcClientId: tcClientId,
     );
 
     // Now return the deserialized [UrlAuthResultRequest].
@@ -76792,10 +78472,13 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
       b01: requestPhoneNumber,
       b05: matchCodesFirst,
       b06: isApp,
+      b08: requestWallet,
       b02: browser != null || platform != null || ip != null || region != null,
       b03: matchCodes != null,
       b04: userIdHint != null,
       b07: verifiedAppName != null,
+      b09: tcSessionId != null,
+      b10: tcClientId != null,
     );
 
     return v;
@@ -76812,6 +78495,9 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
 
   /// is_app: bit 6 of flags.6?true
   final bool isApp;
+
+  /// request_wallet: bit 8 of flags.8?true
+  final bool requestWallet;
 
   /// Bot.
   final UserBase bot;
@@ -76840,11 +78526,17 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
   /// Verified App Name.
   final String? verifiedAppName;
 
+  /// Tc Session Id.
+  final int? tcSessionId;
+
+  /// Tc Client Id.
+  final String? tcClientId;
+
   /// Serialize.
   @override
   void serialize(List<int> buffer) {
-    // Write type-id 0x3cd623ec.
-    buffer.writeInt32(0x3cd623ec);
+    // Write type-id 0xbdca6167.
+    buffer.writeInt32(0xbdca6167);
 
     // Write fields.
     buffer.writeInt32(flags);
@@ -76878,6 +78570,14 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
     if (localVerifiedAppNameCopy != null) {
       buffer.writeString(localVerifiedAppNameCopy);
     }
+    final localTcSessionIdCopy = tcSessionId;
+    if (localTcSessionIdCopy != null) {
+      buffer.writeInt64(localTcSessionIdCopy);
+    }
+    final localTcClientIdCopy = tcClientId;
+    if (localTcClientIdCopy != null) {
+      buffer.writeString(localTcClientIdCopy);
+    }
 
     // Finished serialization.
   }
@@ -76885,13 +78585,14 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
   @override
   Map<String, dynamic> toJson() {
     final returnValue = <String, dynamic>{
-      "\$hash": "3cd623ec",
+      "\$hash": "bdca6167",
       "\$name": "UrlAuthResultRequest",
       "flags": flags,
       "requestWriteAccess": requestWriteAccess,
       "requestPhoneNumber": requestPhoneNumber,
       "matchCodesFirst": matchCodesFirst,
       "isApp": isApp,
+      "requestWallet": requestWallet,
       "bot": bot,
       "domain": domain,
       "browser": browser,
@@ -76901,6 +78602,8 @@ class UrlAuthResultRequest extends UrlAuthResultBase {
       "matchCodes": matchCodes,
       "userIdHint": userIdHint,
       "verifiedAppName": verifiedAppName,
+      "tcSessionId": tcSessionId,
+      "tcClientId": tcClientId,
     };
 
     // Finished toJson.
@@ -81509,7 +83212,7 @@ class MessagesDiscussionMessage extends MessagesDiscussionMessageBase {
 
 /// Message Reply Header.
 ///
-/// ID: `1b97dd66`.
+/// ID: `ddb5ab75`.
 class MessageReplyHeader extends MessageReplyHeaderBase {
   /// Message Reply Header constructor.
   const MessageReplyHeader({
@@ -81527,6 +83230,7 @@ class MessageReplyHeader extends MessageReplyHeaderBase {
     this.quoteOffset,
     this.todoItemId,
     this.pollOption,
+    this.quoteRich,
   }) : super._();
 
   /// Deserialize.
@@ -81562,6 +83266,9 @@ class MessageReplyHeader extends MessageReplyHeaderBase {
     final todoItemId = hasTodoItemIdField ? reader.readInt32() : null;
     final hasPollOptionField = (flags & 4096) != 0;
     final pollOption = hasPollOptionField ? reader.readBytes() : null;
+    final hasQuoteRichField = (flags & 16384) != 0;
+    final quoteRich =
+        hasQuoteRichField ? reader.readVectorObject<RichTextBase>() : null;
 
     // Construct [MessageReplyHeader] object.
     final returnValue = MessageReplyHeader(
@@ -81579,6 +83286,7 @@ class MessageReplyHeader extends MessageReplyHeaderBase {
       quoteOffset: quoteOffset,
       todoItemId: todoItemId,
       pollOption: pollOption,
+      quoteRich: quoteRich?.items,
     );
 
     // Now return the deserialized [MessageReplyHeader].
@@ -81602,6 +83310,7 @@ class MessageReplyHeader extends MessageReplyHeaderBase {
       b10: quoteOffset != null,
       b11: todoItemId != null,
       b12: pollOption != null,
+      b14: quoteRich != null,
     );
 
     return v;
@@ -81649,11 +83358,14 @@ class MessageReplyHeader extends MessageReplyHeaderBase {
   /// Poll Option.
   final Uint8List? pollOption;
 
+  /// Quote Rich.
+  final List<RichTextBase>? quoteRich;
+
   /// Serialize.
   @override
   void serialize(List<int> buffer) {
-    // Write type-id 0x1b97dd66.
-    buffer.writeInt32(0x1b97dd66);
+    // Write type-id 0xddb5ab75.
+    buffer.writeInt32(0xddb5ab75);
 
     // Write fields.
     buffer.writeInt32(flags);
@@ -81697,6 +83409,10 @@ class MessageReplyHeader extends MessageReplyHeaderBase {
     if (localPollOptionCopy != null) {
       buffer.writeBytes(localPollOptionCopy);
     }
+    final localQuoteRichCopy = quoteRich;
+    if (localQuoteRichCopy != null) {
+      buffer.writeVectorObject(localQuoteRichCopy);
+    }
 
     // Finished serialization.
   }
@@ -81704,7 +83420,7 @@ class MessageReplyHeader extends MessageReplyHeaderBase {
   @override
   Map<String, dynamic> toJson() {
     final returnValue = <String, dynamic>{
-      "\$hash": "1b97dd66",
+      "\$hash": "ddb5ab75",
       "\$name": "MessageReplyHeader",
       "flags": flags,
       "replyToScheduled": replyToScheduled,
@@ -81721,6 +83437,7 @@ class MessageReplyHeader extends MessageReplyHeaderBase {
       "quoteOffset": quoteOffset,
       "todoItemId": todoItemId,
       "pollOption": pollOption,
+      "quoteRich": quoteRich,
     };
 
     // Finished toJson.
@@ -96135,7 +97852,7 @@ class StoriesStoryViews extends StoriesStoryViewsBase {
 
 /// Input Reply To Message.
 ///
-/// ID: `3bd4b7c2`.
+/// ID: `75c1ad70`.
 class InputReplyToMessage extends InputReplyToBase {
   /// Input Reply To Message constructor.
   const InputReplyToMessage({
@@ -96148,6 +97865,7 @@ class InputReplyToMessage extends InputReplyToBase {
     this.monoforumPeerId,
     this.todoItemId,
     this.pollOption,
+    this.quoteRich,
   }) : super._();
 
   /// Deserialize.
@@ -96175,6 +97893,9 @@ class InputReplyToMessage extends InputReplyToBase {
     final todoItemId = hasTodoItemIdField ? reader.readInt32() : null;
     final hasPollOptionField = (flags & 128) != 0;
     final pollOption = hasPollOptionField ? reader.readBytes() : null;
+    final hasQuoteRichField = (flags & 256) != 0;
+    final quoteRich =
+        hasQuoteRichField ? reader.readVectorObject<RichTextBase>() : null;
 
     // Construct [InputReplyToMessage] object.
     final returnValue = InputReplyToMessage(
@@ -96187,6 +97908,7 @@ class InputReplyToMessage extends InputReplyToBase {
       monoforumPeerId: monoforumPeerId,
       todoItemId: todoItemId,
       pollOption: pollOption,
+      quoteRich: quoteRich?.items,
     );
 
     // Now return the deserialized [InputReplyToMessage].
@@ -96204,6 +97926,7 @@ class InputReplyToMessage extends InputReplyToBase {
       b05: monoforumPeerId != null,
       b06: todoItemId != null,
       b07: pollOption != null,
+      b08: quoteRich != null,
     );
 
     return v;
@@ -96238,11 +97961,14 @@ class InputReplyToMessage extends InputReplyToBase {
   /// Poll Option.
   final Uint8List? pollOption;
 
+  /// Quote Rich.
+  final List<RichTextBase>? quoteRich;
+
   /// Serialize.
   @override
   void serialize(List<int> buffer) {
-    // Write type-id 0x3bd4b7c2.
-    buffer.writeInt32(0x3bd4b7c2);
+    // Write type-id 0x75c1ad70.
+    buffer.writeInt32(0x75c1ad70);
 
     // Write fields.
     buffer.writeInt32(flags);
@@ -96279,6 +98005,10 @@ class InputReplyToMessage extends InputReplyToBase {
     if (localPollOptionCopy != null) {
       buffer.writeBytes(localPollOptionCopy);
     }
+    final localQuoteRichCopy = quoteRich;
+    if (localQuoteRichCopy != null) {
+      buffer.writeVectorObject(localQuoteRichCopy);
+    }
 
     // Finished serialization.
   }
@@ -96286,7 +98016,7 @@ class InputReplyToMessage extends InputReplyToBase {
   @override
   Map<String, dynamic> toJson() {
     final returnValue = <String, dynamic>{
-      "\$hash": "3bd4b7c2",
+      "\$hash": "75c1ad70",
       "\$name": "InputReplyToMessage",
       "flags": flags,
       "replyToMsgId": replyToMsgId,
@@ -96298,6 +98028,7 @@ class InputReplyToMessage extends InputReplyToBase {
       "monoforumPeerId": monoforumPeerId,
       "todoItemId": todoItemId,
       "pollOption": pollOption,
+      "quoteRich": quoteRich,
     };
 
     // Finished toJson.
@@ -122147,6 +123878,148 @@ class WalletTransactionPeerUnsupported extends WalletTransactionPeerBase {
   }
 }
 
+/// Wallet Transaction Peer Channel.
+///
+/// ID: `54e70c31`.
+class WalletTransactionPeerChannel extends WalletTransactionPeerBase {
+  /// Wallet Transaction Peer Channel constructor.
+  const WalletTransactionPeerChannel({
+    required this.channelId,
+    required this.address,
+    this.domain,
+  }) : super._();
+
+  /// Deserialize.
+  factory WalletTransactionPeerChannel.deserialize(BinaryReader reader) {
+    // Read [WalletTransactionPeerChannel] fields.
+    final flags = reader.readInt32();
+    final channelId = reader.readInt64();
+    final address = reader.readString();
+    final hasDomainField = (flags & 1) != 0;
+    final domain = hasDomainField ? reader.readString() : null;
+
+    // Construct [WalletTransactionPeerChannel] object.
+    final returnValue = WalletTransactionPeerChannel(
+      channelId: channelId,
+      address: address,
+      domain: domain,
+    );
+
+    // Now return the deserialized [WalletTransactionPeerChannel].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: domain != null);
+
+    return v;
+  }
+
+  /// Channel Id.
+  ///
+  /// Field type is Int64.
+  final int channelId;
+
+  /// Address.
+  final String address;
+
+  /// Domain.
+  final String? domain;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x54e70c31.
+    buffer.writeInt32(0x54e70c31);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt64(channelId);
+    buffer.writeString(address);
+    final localDomainCopy = domain;
+    if (localDomainCopy != null) {
+      buffer.writeString(localDomainCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "54e70c31",
+      "\$name": "WalletTransactionPeerChannel",
+      "flags": flags,
+      "channelId": channelId,
+      "address": address,
+      "domain": domain,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Wallet Transaction Peer Telegram Gift.
+///
+/// ID: `f4729499`.
+class WalletTransactionPeerTelegramGift extends WalletTransactionPeerBase {
+  /// Wallet Transaction Peer Telegram Gift constructor.
+  const WalletTransactionPeerTelegramGift({required this.ownProfile})
+      : super._();
+
+  /// Deserialize.
+  factory WalletTransactionPeerTelegramGift.deserialize(BinaryReader reader) {
+    // Read [WalletTransactionPeerTelegramGift] fields.
+    final flags = reader.readInt32();
+    final ownProfile = (flags & 1) != 0;
+
+    // Construct [WalletTransactionPeerTelegramGift] object.
+    final returnValue = WalletTransactionPeerTelegramGift(
+      ownProfile: ownProfile,
+    );
+
+    // Now return the deserialized [WalletTransactionPeerTelegramGift].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: ownProfile);
+
+    return v;
+  }
+
+  /// own_profile: bit 0 of flags.0?true
+  final bool ownProfile;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xf4729499.
+    buffer.writeInt32(0xf4729499);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "f4729499",
+      "\$name": "WalletTransactionPeerTelegramGift",
+      "flags": flags,
+      "ownProfile": ownProfile,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
 /// Wallet Transaction.
 ///
 /// ID: `952dc143`.
@@ -123496,7 +125369,7 @@ class WalletNftAttribute extends WalletNftAttributeBase {
 
 /// Wallet Nft Item.
 ///
-/// ID: `3441fd1c`.
+/// ID: `173dfaf3`.
 class WalletNftItem extends WalletNftItemBase {
   /// Wallet Nft Item constructor.
   const WalletNftItem({
@@ -123512,6 +125385,7 @@ class WalletNftItem extends WalletNftItemBase {
     this.lottie,
     this.attributes,
     this.extra,
+    this.gift,
   }) : super._();
 
   /// Deserialize.
@@ -123545,6 +125419,8 @@ class WalletNftItem extends WalletNftItemBase {
         : null;
     final hasExtraField = (flags & 256) != 0;
     final extra = hasExtraField ? reader.readObject() as DataJSONBase : null;
+    final hasGiftField = (flags & 512) != 0;
+    final gift = hasGiftField ? reader.readObject() as StarGiftBase : null;
 
     // Construct [WalletNftItem] object.
     final returnValue = WalletNftItem(
@@ -123560,6 +125436,7 @@ class WalletNftItem extends WalletNftItemBase {
       lottie: lottie,
       attributes: attributes?.items,
       extra: extra,
+      gift: gift,
     );
 
     // Now return the deserialized [WalletNftItem].
@@ -123578,6 +125455,7 @@ class WalletNftItem extends WalletNftItemBase {
       b06: lottie != null,
       b07: attributes != null,
       b08: extra != null,
+      b09: gift != null,
     );
 
     return v;
@@ -123619,11 +125497,14 @@ class WalletNftItem extends WalletNftItemBase {
   /// Extra.
   final DataJSONBase? extra;
 
+  /// Gift.
+  final StarGiftBase? gift;
+
   /// Serialize.
   @override
   void serialize(List<int> buffer) {
-    // Write type-id 0x3441fd1c.
-    buffer.writeInt32(0x3441fd1c);
+    // Write type-id 0x173dfaf3.
+    buffer.writeInt32(0x173dfaf3);
 
     // Write fields.
     buffer.writeInt32(flags);
@@ -123666,6 +125547,10 @@ class WalletNftItem extends WalletNftItemBase {
     if (localExtraCopy != null) {
       buffer.writeObject(localExtraCopy);
     }
+    final localGiftCopy = gift;
+    if (localGiftCopy != null) {
+      buffer.writeObject(localGiftCopy);
+    }
 
     // Finished serialization.
   }
@@ -123673,7 +125558,7 @@ class WalletNftItem extends WalletNftItemBase {
   @override
   Map<String, dynamic> toJson() {
     final returnValue = <String, dynamic>{
-      "\$hash": "3441fd1c",
+      "\$hash": "173dfaf3",
       "\$name": "WalletNftItem",
       "flags": flags,
       "collectionAddress": collectionAddress,
@@ -123688,6 +125573,7 @@ class WalletNftItem extends WalletNftItemBase {
       "lottie": lottie,
       "attributes": attributes,
       "extra": extra,
+      "gift": gift,
     };
 
     // Finished toJson.
@@ -123817,6 +125703,1296 @@ class AuthFirebasePnvIntent extends AuthFirebasePnvIntentBase {
       "\$name": "AuthFirebasePnvIntent",
       "nonce": nonce,
       "digitalCredentialPayload": digitalCredentialPayload,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Input Ton Connect Oauth Session.
+///
+/// ID: `629f66ce`.
+class InputTonConnectOauthSession extends InputTonConnectOauthSessionBase {
+  /// Input Ton Connect Oauth Session constructor.
+  const InputTonConnectOauthSession({
+    required this.sessionId,
+    required this.challengeAnswer,
+    required this.body,
+    required this.proof,
+  }) : super._();
+
+  /// Deserialize.
+  factory InputTonConnectOauthSession.deserialize(BinaryReader reader) {
+    // Read [InputTonConnectOauthSession] fields.
+    final sessionId = reader.readInt64();
+    final challengeAnswer = reader.readBytes();
+    final body = reader.readBytes();
+    final proof = reader.readObject() as WalletOwnershipProofBase;
+
+    // Construct [InputTonConnectOauthSession] object.
+    final returnValue = InputTonConnectOauthSession(
+      sessionId: sessionId,
+      challengeAnswer: challengeAnswer,
+      body: body,
+      proof: proof,
+    );
+
+    // Now return the deserialized [InputTonConnectOauthSession].
+    return returnValue;
+  }
+
+  /// Session Id.
+  ///
+  /// Field type is Int64.
+  final int sessionId;
+
+  /// Challenge Answer.
+  final Uint8List challengeAnswer;
+
+  /// Body.
+  final Uint8List body;
+
+  /// Proof.
+  final WalletOwnershipProofBase proof;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x629f66ce.
+    buffer.writeInt32(0x629f66ce);
+
+    // Write fields.
+    buffer.writeInt64(sessionId);
+    buffer.writeBytes(challengeAnswer);
+    buffer.writeBytes(body);
+    buffer.writeObject(proof);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "629f66ce",
+      "\$name": "InputTonConnectOauthSession",
+      "sessionId": sessionId,
+      "challengeAnswer": challengeAnswer,
+      "body": body,
+      "proof": proof,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Exported No Paid Messages Token.
+///
+/// ID: `695dd042`.
+class ExportedNoPaidMessagesToken extends ExportedNoPaidMessagesTokenBase {
+  /// Exported No Paid Messages Token constructor.
+  const ExportedNoPaidMessagesToken({
+    required this.token,
+    required this.url,
+    this.expires,
+  }) : super._();
+
+  /// Deserialize.
+  factory ExportedNoPaidMessagesToken.deserialize(BinaryReader reader) {
+    // Read [ExportedNoPaidMessagesToken] fields.
+    final flags = reader.readInt32();
+    final token = reader.readString();
+    final url = reader.readString();
+    final hasExpiresField = (flags & 1) != 0;
+    final expires = hasExpiresField ? reader.readDateTime() : null;
+
+    // Construct [ExportedNoPaidMessagesToken] object.
+    final returnValue = ExportedNoPaidMessagesToken(
+      token: token,
+      url: url,
+      expires: expires,
+    );
+
+    // Now return the deserialized [ExportedNoPaidMessagesToken].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: expires != null);
+
+    return v;
+  }
+
+  /// Token.
+  final String token;
+
+  /// Url.
+  final String url;
+
+  /// Expires.
+  final DateTime? expires;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x695dd042.
+    buffer.writeInt32(0x695dd042);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeString(token);
+    buffer.writeString(url);
+    final localExpiresCopy = expires;
+    if (localExpiresCopy != null) {
+      buffer.writeDateTime(localExpiresCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "695dd042",
+      "\$name": "ExportedNoPaidMessagesToken",
+      "flags": flags,
+      "token": token,
+      "url": url,
+      "expires": expires?.toIso8601String(),
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Share Theme Default.
+///
+/// ID: `95ace84f`.
+class ShareThemeDefault extends ShareThemeBase {
+  /// Share Theme Default constructor.
+  const ShareThemeDefault() : super._();
+
+  /// Deserialize.
+  factory ShareThemeDefault.deserialize(BinaryReader reader) {
+    // Construct [ShareThemeDefault] object.
+    final returnValue = ShareThemeDefault();
+
+    // Now return the deserialized [ShareThemeDefault].
+    return returnValue;
+  }
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x95ace84f.
+    buffer.writeInt32(0x95ace84f);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "95ace84f",
+      "\$name": "ShareThemeDefault",
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Share Theme Emoji Backdrop.
+///
+/// ID: `64b334e1`.
+class ShareThemeEmojiBackdrop extends ShareThemeBase {
+  /// Share Theme Emoji Backdrop constructor.
+  const ShareThemeEmojiBackdrop({this.backdropId, this.emojis}) : super._();
+
+  /// Deserialize.
+  factory ShareThemeEmojiBackdrop.deserialize(BinaryReader reader) {
+    // Read [ShareThemeEmojiBackdrop] fields.
+    final flags = reader.readInt32();
+    final hasBackdropIdField = (flags & 1) != 0;
+    final backdropId = hasBackdropIdField ? reader.readInt32() : null;
+    final hasEmojisField = (flags & 2) != 0;
+    final emojis =
+        hasEmojisField ? reader.readVectorObject<ReactionBase>() : null;
+
+    // Construct [ShareThemeEmojiBackdrop] object.
+    final returnValue = ShareThemeEmojiBackdrop(
+      backdropId: backdropId,
+      emojis: emojis?.items,
+    );
+
+    // Now return the deserialized [ShareThemeEmojiBackdrop].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: backdropId != null, b01: emojis != null);
+
+    return v;
+  }
+
+  /// Backdrop Id.
+  final int? backdropId;
+
+  /// Emojis.
+  final List<ReactionBase>? emojis;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x64b334e1.
+    buffer.writeInt32(0x64b334e1);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    final localBackdropIdCopy = backdropId;
+    if (localBackdropIdCopy != null) {
+      buffer.writeInt32(localBackdropIdCopy);
+    }
+    final localEmojisCopy = emojis;
+    if (localEmojisCopy != null) {
+      buffer.writeVectorObject(localEmojisCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "64b334e1",
+      "\$name": "ShareThemeEmojiBackdrop",
+      "flags": flags,
+      "backdropId": backdropId,
+      "emojis": emojis,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Share Theme Gift.
+///
+/// ID: `ebece66d`.
+class ShareThemeGift extends ShareThemeBase {
+  /// Share Theme Gift constructor.
+  const ShareThemeGift({required this.stargift}) : super._();
+
+  /// Deserialize.
+  factory ShareThemeGift.deserialize(BinaryReader reader) {
+    // Read [ShareThemeGift] fields.
+    final stargift = reader.readObject() as StarGiftBase;
+
+    // Construct [ShareThemeGift] object.
+    final returnValue = ShareThemeGift(stargift: stargift);
+
+    // Now return the deserialized [ShareThemeGift].
+    return returnValue;
+  }
+
+  /// Stargift.
+  final StarGiftBase stargift;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xebece66d.
+    buffer.writeInt32(0xebece66d);
+
+    // Write fields.
+    buffer.writeObject(stargift);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "ebece66d",
+      "\$name": "ShareThemeGift",
+      "stargift": stargift,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Input Share Theme Gift.
+///
+/// ID: `3fb92b5b`.
+class InputShareThemeGift extends ShareThemeBase {
+  /// Input Share Theme Gift constructor.
+  const InputShareThemeGift({required this.stargift}) : super._();
+
+  /// Deserialize.
+  factory InputShareThemeGift.deserialize(BinaryReader reader) {
+    // Read [InputShareThemeGift] fields.
+    final stargift = reader.readObject() as InputSavedStarGiftBase;
+
+    // Construct [InputShareThemeGift] object.
+    final returnValue = InputShareThemeGift(stargift: stargift);
+
+    // Now return the deserialized [InputShareThemeGift].
+    return returnValue;
+  }
+
+  /// Stargift.
+  final InputSavedStarGiftBase stargift;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x3fb92b5b.
+    buffer.writeInt32(0x3fb92b5b);
+
+    // Write fields.
+    buffer.writeObject(stargift);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "3fb92b5b",
+      "\$name": "InputShareThemeGift",
+      "stargift": stargift,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Share Theme Backdrop Option.
+///
+/// ID: `45c1d652`.
+class ShareThemeBackdropOption extends ShareThemeBackdropOptionBase {
+  /// Share Theme Backdrop Option constructor.
+  const ShareThemeBackdropOption({
+    required this.backdropId,
+    required this.name,
+    required this.centerColor,
+    required this.edgeColor,
+    required this.patternColor,
+    required this.textColor,
+  }) : super._();
+
+  /// Deserialize.
+  factory ShareThemeBackdropOption.deserialize(BinaryReader reader) {
+    // Read [ShareThemeBackdropOption] fields.
+    final backdropId = reader.readInt32();
+    final name = reader.readString();
+    final centerColor = reader.readInt32();
+    final edgeColor = reader.readInt32();
+    final patternColor = reader.readInt32();
+    final textColor = reader.readInt32();
+
+    // Construct [ShareThemeBackdropOption] object.
+    final returnValue = ShareThemeBackdropOption(
+      backdropId: backdropId,
+      name: name,
+      centerColor: centerColor,
+      edgeColor: edgeColor,
+      patternColor: patternColor,
+      textColor: textColor,
+    );
+
+    // Now return the deserialized [ShareThemeBackdropOption].
+    return returnValue;
+  }
+
+  /// Backdrop Id.
+  ///
+  /// Field type is Int32.
+  final int backdropId;
+
+  /// Name.
+  final String name;
+
+  /// Center Color.
+  ///
+  /// Field type is Int32.
+  final int centerColor;
+
+  /// Edge Color.
+  ///
+  /// Field type is Int32.
+  final int edgeColor;
+
+  /// Pattern Color.
+  ///
+  /// Field type is Int32.
+  final int patternColor;
+
+  /// Text Color.
+  ///
+  /// Field type is Int32.
+  final int textColor;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x45c1d652.
+    buffer.writeInt32(0x45c1d652);
+
+    // Write fields.
+    buffer.writeInt32(backdropId);
+    buffer.writeString(name);
+    buffer.writeInt32(centerColor);
+    buffer.writeInt32(edgeColor);
+    buffer.writeInt32(patternColor);
+    buffer.writeInt32(textColor);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "45c1d652",
+      "\$name": "ShareThemeBackdropOption",
+      "backdropId": backdropId,
+      "name": name,
+      "centerColor": centerColor,
+      "edgeColor": edgeColor,
+      "patternColor": patternColor,
+      "textColor": textColor,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Share Theme Backdrops Not Modified.
+///
+/// ID: `7a3f6dff`.
+class ShareThemeBackdropsNotModified extends ShareThemeBackdropsBase {
+  /// Share Theme Backdrops Not Modified constructor.
+  const ShareThemeBackdropsNotModified() : super._();
+
+  /// Deserialize.
+  factory ShareThemeBackdropsNotModified.deserialize(BinaryReader reader) {
+    // Construct [ShareThemeBackdropsNotModified] object.
+    final returnValue = ShareThemeBackdropsNotModified();
+
+    // Now return the deserialized [ShareThemeBackdropsNotModified].
+    return returnValue;
+  }
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x7a3f6dff.
+    buffer.writeInt32(0x7a3f6dff);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "7a3f6dff",
+      "\$name": "ShareThemeBackdropsNotModified",
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Share Theme Backdrops.
+///
+/// ID: `aaeadce0`.
+class ShareThemeBackdrops extends ShareThemeBackdropsBase {
+  /// Share Theme Backdrops constructor.
+  const ShareThemeBackdrops({required this.hash, required this.backdrops})
+      : super._();
+
+  /// Deserialize.
+  factory ShareThemeBackdrops.deserialize(BinaryReader reader) {
+    // Read [ShareThemeBackdrops] fields.
+    final hash = reader.readInt32();
+    final backdrops = reader.readVectorObject<ShareThemeBackdropOptionBase>();
+
+    // Construct [ShareThemeBackdrops] object.
+    final returnValue = ShareThemeBackdrops(
+      hash: hash,
+      backdrops: backdrops.items,
+    );
+
+    // Now return the deserialized [ShareThemeBackdrops].
+    return returnValue;
+  }
+
+  /// Hash.
+  ///
+  /// Field type is Int32.
+  final int hash;
+
+  /// Backdrops.
+  final List<ShareThemeBackdropOptionBase> backdrops;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xaaeadce0.
+    buffer.writeInt32(0xaaeadce0);
+
+    // Write fields.
+    buffer.writeInt32(hash);
+    buffer.writeVectorObject(backdrops);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "aaeadce0",
+      "\$name": "ShareThemeBackdrops",
+      "hash": hash,
+      "backdrops": backdrops,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Input Wallet Card Sticker.
+///
+/// ID: `57df45a7`.
+class InputWalletCardSticker extends InputWalletCardStickerBase {
+  /// Input Wallet Card Sticker constructor.
+  const InputWalletCardSticker({
+    required this.coordinates,
+    required this.nftAddress,
+  }) : super._();
+
+  /// Deserialize.
+  factory InputWalletCardSticker.deserialize(BinaryReader reader) {
+    // Read [InputWalletCardSticker] fields.
+    final coordinates = reader.readObject() as MediaAreaCoordinatesBase;
+    final nftAddress = reader.readString();
+
+    // Construct [InputWalletCardSticker] object.
+    final returnValue = InputWalletCardSticker(
+      coordinates: coordinates,
+      nftAddress: nftAddress,
+    );
+
+    // Now return the deserialized [InputWalletCardSticker].
+    return returnValue;
+  }
+
+  /// Coordinates.
+  final MediaAreaCoordinatesBase coordinates;
+
+  /// Nft Address.
+  final String nftAddress;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x57df45a7.
+    buffer.writeInt32(0x57df45a7);
+
+    // Write fields.
+    buffer.writeObject(coordinates);
+    buffer.writeString(nftAddress);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "57df45a7",
+      "\$name": "InputWalletCardSticker",
+      "coordinates": coordinates,
+      "nftAddress": nftAddress,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Wallet Card Sticker.
+///
+/// ID: `f3010cba`.
+class WalletCardSticker extends WalletCardStickerBase {
+  /// Wallet Card Sticker constructor.
+  const WalletCardSticker({required this.coordinates, required this.nft})
+      : super._();
+
+  /// Deserialize.
+  factory WalletCardSticker.deserialize(BinaryReader reader) {
+    // Read [WalletCardSticker] fields.
+    final coordinates = reader.readObject() as MediaAreaCoordinatesBase;
+    final nft = reader.readObject() as WalletNftItemBase;
+
+    // Construct [WalletCardSticker] object.
+    final returnValue = WalletCardSticker(coordinates: coordinates, nft: nft);
+
+    // Now return the deserialized [WalletCardSticker].
+    return returnValue;
+  }
+
+  /// Coordinates.
+  final MediaAreaCoordinatesBase coordinates;
+
+  /// Nft.
+  final WalletNftItemBase nft;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xf3010cba.
+    buffer.writeInt32(0xf3010cba);
+
+    // Write fields.
+    buffer.writeObject(coordinates);
+    buffer.writeObject(nft);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "f3010cba",
+      "\$name": "WalletCardSticker",
+      "coordinates": coordinates,
+      "nft": nft,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Wallet Card.
+///
+/// ID: `8ed043b1`.
+class WalletCard extends WalletCardBase {
+  /// Wallet Card constructor.
+  const WalletCard({
+    this.stickers,
+    this.bgNftItem,
+    required this.address,
+    required this.balance,
+  }) : super._();
+
+  /// Deserialize.
+  factory WalletCard.deserialize(BinaryReader reader) {
+    // Read [WalletCard] fields.
+    final flags = reader.readInt32();
+    final hasStickersField = (flags & 1) != 0;
+    final stickers = hasStickersField
+        ? reader.readVectorObject<WalletCardStickerBase>()
+        : null;
+    final hasBgNftItemField = (flags & 2) != 0;
+    final bgNftItem =
+        hasBgNftItemField ? reader.readObject() as WalletNftItemBase : null;
+    final address = reader.readString();
+    final balance = reader.readInt64();
+
+    // Construct [WalletCard] object.
+    final returnValue = WalletCard(
+      stickers: stickers?.items,
+      bgNftItem: bgNftItem,
+      address: address,
+      balance: balance,
+    );
+
+    // Now return the deserialized [WalletCard].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: stickers != null, b01: bgNftItem != null);
+
+    return v;
+  }
+
+  /// Stickers.
+  final List<WalletCardStickerBase>? stickers;
+
+  /// Bg Nft Item.
+  final WalletNftItemBase? bgNftItem;
+
+  /// Address.
+  final String address;
+
+  /// Balance.
+  ///
+  /// Field type is Int64.
+  final int balance;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x8ed043b1.
+    buffer.writeInt32(0x8ed043b1);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    final localStickersCopy = stickers;
+    if (localStickersCopy != null) {
+      buffer.writeVectorObject(localStickersCopy);
+    }
+    final localBgNftItemCopy = bgNftItem;
+    if (localBgNftItemCopy != null) {
+      buffer.writeObject(localBgNftItemCopy);
+    }
+    buffer.writeString(address);
+    buffer.writeInt64(balance);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "8ed043b1",
+      "\$name": "WalletCard",
+      "flags": flags,
+      "stickers": stickers,
+      "bgNftItem": bgNftItem,
+      "address": address,
+      "balance": balance,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Payments Star Gift Deposit Payload.
+///
+/// ID: `725bb4eb`.
+class PaymentsStarGiftDepositPayload
+    extends PaymentsStarGiftDepositPayloadBase {
+  /// Payments Star Gift Deposit Payload constructor.
+  const PaymentsStarGiftDepositPayload({
+    required this.nftAddress,
+    required this.payload,
+    required this.amount,
+  }) : super._();
+
+  /// Deserialize.
+  factory PaymentsStarGiftDepositPayload.deserialize(BinaryReader reader) {
+    // Read [PaymentsStarGiftDepositPayload] fields.
+    final nftAddress = reader.readString();
+    final payload = reader.readBytes();
+    final amount = reader.readInt64();
+
+    // Construct [PaymentsStarGiftDepositPayload] object.
+    final returnValue = PaymentsStarGiftDepositPayload(
+      nftAddress: nftAddress,
+      payload: payload,
+      amount: amount,
+    );
+
+    // Now return the deserialized [PaymentsStarGiftDepositPayload].
+    return returnValue;
+  }
+
+  /// Nft Address.
+  final String nftAddress;
+
+  /// Payload.
+  final Uint8List payload;
+
+  /// Amount.
+  ///
+  /// Field type is Int64.
+  final int amount;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x725bb4eb.
+    buffer.writeInt32(0x725bb4eb);
+
+    // Write fields.
+    buffer.writeString(nftAddress);
+    buffer.writeBytes(payload);
+    buffer.writeInt64(amount);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "725bb4eb",
+      "\$name": "PaymentsStarGiftDepositPayload",
+      "nftAddress": nftAddress,
+      "payload": payload,
+      "amount": amount,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// User Wallet.
+///
+/// ID: `454d2737`.
+class UserWallet extends UserWalletBase {
+  /// User Wallet constructor.
+  const UserWallet({
+    required this.address,
+    required this.balance,
+    this.publicKey,
+    this.stateInit,
+  }) : super._();
+
+  /// Deserialize.
+  factory UserWallet.deserialize(BinaryReader reader) {
+    // Read [UserWallet] fields.
+    final flags = reader.readInt32();
+    final address = reader.readString();
+    final balance = reader.readInt64();
+    final hasPublicKeyField = (flags & 1) != 0;
+    final publicKey = hasPublicKeyField ? reader.readBytes() : null;
+    final hasStateInitField = (flags & 1) != 0;
+    final stateInit = hasStateInitField ? reader.readBytes() : null;
+
+    // Construct [UserWallet] object.
+    final returnValue = UserWallet(
+      address: address,
+      balance: balance,
+      publicKey: publicKey,
+      stateInit: stateInit,
+    );
+
+    // Now return the deserialized [UserWallet].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: publicKey != null || stateInit != null);
+
+    return v;
+  }
+
+  /// Address.
+  final String address;
+
+  /// Balance.
+  ///
+  /// Field type is Int64.
+  final int balance;
+
+  /// Public Key.
+  final Uint8List? publicKey;
+
+  /// State Init.
+  final Uint8List? stateInit;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x454d2737.
+    buffer.writeInt32(0x454d2737);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeString(address);
+    buffer.writeInt64(balance);
+    final localPublicKeyCopy = publicKey;
+    if (localPublicKeyCopy != null) {
+      buffer.writeBytes(localPublicKeyCopy);
+    }
+    final localStateInitCopy = stateInit;
+    if (localStateInitCopy != null) {
+      buffer.writeBytes(localStateInitCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "454d2737",
+      "\$name": "UserWallet",
+      "flags": flags,
+      "address": address,
+      "balance": balance,
+      "publicKey": publicKey,
+      "stateInit": stateInit,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Widget Query Type Data.
+///
+/// ID: `16d8cf0b`.
+class WidgetQueryTypeData extends WidgetQueryTypeBase {
+  /// Widget Query Type Data constructor.
+  const WidgetQueryTypeData({required this.withWallet}) : super._();
+
+  /// Deserialize.
+  factory WidgetQueryTypeData.deserialize(BinaryReader reader) {
+    // Read [WidgetQueryTypeData] fields.
+    final flags = reader.readInt32();
+    final withWallet = (flags & 1) != 0;
+
+    // Construct [WidgetQueryTypeData] object.
+    final returnValue = WidgetQueryTypeData(withWallet: withWallet);
+
+    // Now return the deserialized [WidgetQueryTypeData].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: withWallet);
+
+    return v;
+  }
+
+  /// with_wallet: bit 0 of flags.0?true
+  final bool withWallet;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x16d8cf0b.
+    buffer.writeInt32(0x16d8cf0b);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "16d8cf0b",
+      "\$name": "WidgetQueryTypeData",
+      "flags": flags,
+      "withWallet": withWallet,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Widget Query Type Sign Data.
+///
+/// ID: `192047dc`.
+class WidgetQueryTypeSignData extends WidgetQueryTypeBase {
+  /// Widget Query Type Sign Data constructor.
+  const WidgetQueryTypeSignData({required this.wallet, required this.signData})
+      : super._();
+
+  /// Deserialize.
+  factory WidgetQueryTypeSignData.deserialize(BinaryReader reader) {
+    // Read [WidgetQueryTypeSignData] fields.
+    final wallet = reader.readObject() as UserWalletBase;
+    final signData = reader.readObject() as DataJSONBase;
+
+    // Construct [WidgetQueryTypeSignData] object.
+    final returnValue = WidgetQueryTypeSignData(
+      wallet: wallet,
+      signData: signData,
+    );
+
+    // Now return the deserialized [WidgetQueryTypeSignData].
+    return returnValue;
+  }
+
+  /// Wallet.
+  final UserWalletBase wallet;
+
+  /// Sign Data.
+  final DataJSONBase signData;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x192047dc.
+    buffer.writeInt32(0x192047dc);
+
+    // Write fields.
+    buffer.writeObject(wallet);
+    buffer.writeObject(signData);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "192047dc",
+      "\$name": "WidgetQueryTypeSignData",
+      "wallet": wallet,
+      "signData": signData,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Widget Query Type Sent Transaction.
+///
+/// ID: `ff3b33b4`.
+class WidgetQueryTypeSentTransaction extends WidgetQueryTypeBase {
+  /// Widget Query Type Sent Transaction constructor.
+  const WidgetQueryTypeSentTransaction({
+    required this.wallet,
+    required this.msgHash,
+  }) : super._();
+
+  /// Deserialize.
+  factory WidgetQueryTypeSentTransaction.deserialize(BinaryReader reader) {
+    // Read [WidgetQueryTypeSentTransaction] fields.
+    final wallet = reader.readObject() as UserWalletBase;
+    final msgHash = reader.readString();
+
+    // Construct [WidgetQueryTypeSentTransaction] object.
+    final returnValue = WidgetQueryTypeSentTransaction(
+      wallet: wallet,
+      msgHash: msgHash,
+    );
+
+    // Now return the deserialized [WidgetQueryTypeSentTransaction].
+    return returnValue;
+  }
+
+  /// Wallet.
+  final UserWalletBase wallet;
+
+  /// Msg Hash.
+  final String msgHash;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xff3b33b4.
+    buffer.writeInt32(0xff3b33b4);
+
+    // Write fields.
+    buffer.writeObject(wallet);
+    buffer.writeString(msgHash);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "ff3b33b4",
+      "\$name": "WidgetQueryTypeSentTransaction",
+      "wallet": wallet,
+      "msgHash": msgHash,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Bot Widget Query Answer.
+///
+/// ID: `95b73023`.
+class MessagesBotWidgetQueryAnswer extends MessagesBotWidgetQueryAnswerBase {
+  /// Messages Bot Widget Query Answer constructor.
+  const MessagesBotWidgetQueryAnswer({this.result}) : super._();
+
+  /// Deserialize.
+  factory MessagesBotWidgetQueryAnswer.deserialize(BinaryReader reader) {
+    // Read [MessagesBotWidgetQueryAnswer] fields.
+    final flags = reader.readInt32();
+    final hasResultField = (flags & 1) != 0;
+    final result = hasResultField ? reader.readString() : null;
+
+    // Construct [MessagesBotWidgetQueryAnswer] object.
+    final returnValue = MessagesBotWidgetQueryAnswer(result: result);
+
+    // Now return the deserialized [MessagesBotWidgetQueryAnswer].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: result != null);
+
+    return v;
+  }
+
+  /// Result.
+  final String? result;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x95b73023.
+    buffer.writeInt32(0x95b73023);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    final localResultCopy = result;
+    if (localResultCopy != null) {
+      buffer.writeString(localResultCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "95b73023",
+      "\$name": "MessagesBotWidgetQueryAnswer",
+      "flags": flags,
+      "result": result,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Widget Public Data Not Modified.
+///
+/// ID: `b9196e57`.
+class MessagesWidgetPublicDataNotModified extends MessagesWidgetPublicDataBase {
+  /// Messages Widget Public Data Not Modified constructor.
+  const MessagesWidgetPublicDataNotModified({required this.period}) : super._();
+
+  /// Deserialize.
+  factory MessagesWidgetPublicDataNotModified.deserialize(BinaryReader reader) {
+    // Read [MessagesWidgetPublicDataNotModified] fields.
+    final period = reader.readInt32();
+
+    // Construct [MessagesWidgetPublicDataNotModified] object.
+    final returnValue = MessagesWidgetPublicDataNotModified(period: period);
+
+    // Now return the deserialized [MessagesWidgetPublicDataNotModified].
+    return returnValue;
+  }
+
+  /// Period.
+  ///
+  /// Field type is Int32.
+  final int period;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xb9196e57.
+    buffer.writeInt32(0xb9196e57);
+
+    // Write fields.
+    buffer.writeInt32(period);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "b9196e57",
+      "\$name": "MessagesWidgetPublicDataNotModified",
+      "period": period,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Widget Public Data.
+///
+/// ID: `04493bff`.
+class MessagesWidgetPublicData extends MessagesWidgetPublicDataBase {
+  /// Messages Widget Public Data constructor.
+  const MessagesWidgetPublicData({
+    required this.hash,
+    required this.data,
+    required this.period,
+  }) : super._();
+
+  /// Deserialize.
+  factory MessagesWidgetPublicData.deserialize(BinaryReader reader) {
+    // Read [MessagesWidgetPublicData] fields.
+    final hash = reader.readInt64();
+    final data = reader.readString();
+    final period = reader.readInt32();
+
+    // Construct [MessagesWidgetPublicData] object.
+    final returnValue = MessagesWidgetPublicData(
+      hash: hash,
+      data: data,
+      period: period,
+    );
+
+    // Now return the deserialized [MessagesWidgetPublicData].
+    return returnValue;
+  }
+
+  /// Hash.
+  ///
+  /// Field type is Int64.
+  final int hash;
+
+  /// Data.
+  final String data;
+
+  /// Period.
+  ///
+  /// Field type is Int32.
+  final int period;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x04493bff.
+    buffer.writeInt32(0x04493bff);
+
+    // Write fields.
+    buffer.writeInt64(hash);
+    buffer.writeString(data);
+    buffer.writeInt32(period);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "04493bff",
+      "\$name": "MessagesWidgetPublicData",
+      "hash": hash,
+      "data": data,
+      "period": period,
     };
 
     // Finished toJson.
@@ -135945,6 +139121,134 @@ class ContactsUpdateContactNote extends TlMethod {
   }
 }
 
+/// Contacts Export No Paid Messages Token.
+///
+/// Return Type: `ExportedNoPaidMessagesTokenBase`.
+/// ID: `83c586ae`.
+class ContactsExportNoPaidMessagesToken extends TlMethod {
+  /// Contacts Export No Paid Messages Token constructor.
+  const ContactsExportNoPaidMessagesToken({
+    required this.revoke,
+    required this.temporary,
+  }) : super._();
+
+  /// Deserialize.
+  factory ContactsExportNoPaidMessagesToken.deserialize(BinaryReader reader) {
+    // Read [ContactsExportNoPaidMessagesToken] fields.
+    final flags = reader.readInt32();
+    final revoke = (flags & 1) != 0;
+    final temporary = (flags & 2) != 0;
+
+    // Construct [ContactsExportNoPaidMessagesToken] object.
+    final returnValue = ContactsExportNoPaidMessagesToken(
+      revoke: revoke,
+      temporary: temporary,
+    );
+
+    // Now return the deserialized [ContactsExportNoPaidMessagesToken].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: revoke, b01: temporary);
+
+    return v;
+  }
+
+  /// revoke: bit 0 of flags.0?true
+  final bool revoke;
+
+  /// temporary: bit 1 of flags.1?true
+  final bool temporary;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x83c586ae.
+    buffer.writeInt32(0x83c586ae);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "83c586ae",
+      "\$name": "ContactsExportNoPaidMessagesToken",
+      "flags": flags,
+      "revoke": revoke,
+      "temporary": temporary,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Contacts Import No Paid Messages Token.
+///
+/// Return Type: `UserBase`.
+/// ID: `35a7c6ca`.
+class ContactsImportNoPaidMessagesToken extends TlMethod {
+  /// Contacts Import No Paid Messages Token constructor.
+  const ContactsImportNoPaidMessagesToken({
+    required this.userId,
+    required this.token,
+  }) : super._();
+
+  /// Deserialize.
+  factory ContactsImportNoPaidMessagesToken.deserialize(BinaryReader reader) {
+    // Read [ContactsImportNoPaidMessagesToken] fields.
+    final userId = reader.readObject() as InputUserBase;
+    final token = reader.readString();
+
+    // Construct [ContactsImportNoPaidMessagesToken] object.
+    final returnValue = ContactsImportNoPaidMessagesToken(
+      userId: userId,
+      token: token,
+    );
+
+    // Now return the deserialized [ContactsImportNoPaidMessagesToken].
+    return returnValue;
+  }
+
+  /// User Id.
+  final InputUserBase userId;
+
+  /// Token.
+  final String token;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x35a7c6ca.
+    buffer.writeInt32(0x35a7c6ca);
+
+    // Write fields.
+    buffer.writeObject(userId);
+    buffer.writeString(token);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "35a7c6ca",
+      "\$name": "ContactsImportNoPaidMessagesToken",
+      "userId": userId,
+      "token": token,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
 /// Messages Get Messages.
 ///
 /// Return Type: `MessagesMessagesBase`.
@@ -144861,7 +148165,7 @@ class MessagesRequestUrlAuth extends TlMethod {
 /// Messages Accept Url Auth.
 ///
 /// Return Type: `UrlAuthResultBase`.
-/// ID: `67a3f0de`.
+/// ID: `18dd4e92`.
 class MessagesAcceptUrlAuth extends TlMethod {
   /// Messages Accept Url Auth constructor.
   const MessagesAcceptUrlAuth({
@@ -144872,6 +148176,7 @@ class MessagesAcceptUrlAuth extends TlMethod {
     this.buttonId,
     this.url,
     this.matchCode,
+    this.tonconnectSession,
   }) : super._();
 
   /// Deserialize.
@@ -144890,6 +148195,10 @@ class MessagesAcceptUrlAuth extends TlMethod {
     final url = hasUrlField ? reader.readString() : null;
     final hasMatchCodeField = (flags & 16) != 0;
     final matchCode = hasMatchCodeField ? reader.readString() : null;
+    final hasTonconnectSessionField = (flags & 32) != 0;
+    final tonconnectSession = hasTonconnectSessionField
+        ? reader.readObject() as InputTonConnectOauthSessionBase
+        : null;
 
     // Construct [MessagesAcceptUrlAuth] object.
     final returnValue = MessagesAcceptUrlAuth(
@@ -144900,6 +148209,7 @@ class MessagesAcceptUrlAuth extends TlMethod {
       buttonId: buttonId,
       url: url,
       matchCode: matchCode,
+      tonconnectSession: tonconnectSession,
     );
 
     // Now return the deserialized [MessagesAcceptUrlAuth].
@@ -144914,6 +148224,7 @@ class MessagesAcceptUrlAuth extends TlMethod {
       b01: peer != null || msgId != null || buttonId != null,
       b02: url != null,
       b04: matchCode != null,
+      b05: tonconnectSession != null,
     );
 
     return v;
@@ -144940,11 +148251,14 @@ class MessagesAcceptUrlAuth extends TlMethod {
   /// Match Code.
   final String? matchCode;
 
+  /// Tonconnect Session.
+  final InputTonConnectOauthSessionBase? tonconnectSession;
+
   /// Serialize.
   @override
   void serialize(List<int> buffer) {
-    // Write type-id 0x67a3f0de.
-    buffer.writeInt32(0x67a3f0de);
+    // Write type-id 0x18dd4e92.
+    buffer.writeInt32(0x18dd4e92);
 
     // Write fields.
     buffer.writeInt32(flags);
@@ -144968,6 +148282,10 @@ class MessagesAcceptUrlAuth extends TlMethod {
     if (localMatchCodeCopy != null) {
       buffer.writeString(localMatchCodeCopy);
     }
+    final localTonconnectSessionCopy = tonconnectSession;
+    if (localTonconnectSessionCopy != null) {
+      buffer.writeObject(localTonconnectSessionCopy);
+    }
 
     // Finished serialization.
   }
@@ -144975,7 +148293,7 @@ class MessagesAcceptUrlAuth extends TlMethod {
   @override
   Map<String, dynamic> toJson() {
     final returnValue = <String, dynamic>{
-      "\$hash": "67a3f0de",
+      "\$hash": "18dd4e92",
       "\$name": "MessagesAcceptUrlAuth",
       "flags": flags,
       "writeAllowed": writeAllowed,
@@ -144985,6 +148303,7 @@ class MessagesAcceptUrlAuth extends TlMethod {
       "buttonId": buttonId,
       "url": url,
       "matchCode": matchCode,
+      "tonconnectSession": tonconnectSession,
     };
 
     // Finished toJson.
@@ -156047,6 +159366,713 @@ class MessagesRequestChatJoinWebView extends TlMethod {
   }
 }
 
+/// Messages Set Share Theme.
+///
+/// Return Type: `bool`.
+/// ID: `698a9b1a`.
+class MessagesSetShareTheme extends TlMethod {
+  /// Messages Set Share Theme constructor.
+  const MessagesSetShareTheme({required this.peer, required this.theme})
+      : super._();
+
+  /// Deserialize.
+  factory MessagesSetShareTheme.deserialize(BinaryReader reader) {
+    // Read [MessagesSetShareTheme] fields.
+    final peer = reader.readObject() as InputPeerBase;
+    final theme = reader.readObject() as ShareThemeBase;
+
+    // Construct [MessagesSetShareTheme] object.
+    final returnValue = MessagesSetShareTheme(peer: peer, theme: theme);
+
+    // Now return the deserialized [MessagesSetShareTheme].
+    return returnValue;
+  }
+
+  /// Peer.
+  final InputPeerBase peer;
+
+  /// Theme.
+  final ShareThemeBase theme;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x698a9b1a.
+    buffer.writeInt32(0x698a9b1a);
+
+    // Write fields.
+    buffer.writeObject(peer);
+    buffer.writeObject(theme);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "698a9b1a",
+      "\$name": "MessagesSetShareTheme",
+      "peer": peer,
+      "theme": theme,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Get Share Theme Backdrops.
+///
+/// Return Type: `ShareThemeBackdropsBase`.
+/// ID: `f4599ef2`.
+class MessagesGetShareThemeBackdrops extends TlMethod {
+  /// Messages Get Share Theme Backdrops constructor.
+  const MessagesGetShareThemeBackdrops({required this.hash}) : super._();
+
+  /// Deserialize.
+  factory MessagesGetShareThemeBackdrops.deserialize(BinaryReader reader) {
+    // Read [MessagesGetShareThemeBackdrops] fields.
+    final hash = reader.readInt32();
+
+    // Construct [MessagesGetShareThemeBackdrops] object.
+    final returnValue = MessagesGetShareThemeBackdrops(hash: hash);
+
+    // Now return the deserialized [MessagesGetShareThemeBackdrops].
+    return returnValue;
+  }
+
+  /// Hash.
+  ///
+  /// Field type is Int32.
+  final int hash;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xf4599ef2.
+    buffer.writeInt32(0xf4599ef2);
+
+    // Write fields.
+    buffer.writeInt32(hash);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "f4599ef2",
+      "\$name": "MessagesGetShareThemeBackdrops",
+      "hash": hash,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Get Bot Widget Query Answer.
+///
+/// Return Type: `MessagesBotWidgetQueryAnswerBase`.
+/// ID: `5c550579`.
+class MessagesGetBotWidgetQueryAnswer extends TlMethod {
+  /// Messages Get Bot Widget Query Answer constructor.
+  const MessagesGetBotWidgetQueryAnswer({
+    required this.peer,
+    required this.msgId,
+    required this.queryType,
+    required this.data,
+  }) : super._();
+
+  /// Deserialize.
+  factory MessagesGetBotWidgetQueryAnswer.deserialize(BinaryReader reader) {
+    // Read [MessagesGetBotWidgetQueryAnswer] fields.
+    final peer = reader.readObject() as InputPeerBase;
+    final msgId = reader.readInt32();
+    final queryType = reader.readObject() as WidgetQueryTypeBase;
+    final data = reader.readBytes();
+
+    // Construct [MessagesGetBotWidgetQueryAnswer] object.
+    final returnValue = MessagesGetBotWidgetQueryAnswer(
+      peer: peer,
+      msgId: msgId,
+      queryType: queryType,
+      data: data,
+    );
+
+    // Now return the deserialized [MessagesGetBotWidgetQueryAnswer].
+    return returnValue;
+  }
+
+  /// Peer.
+  final InputPeerBase peer;
+
+  /// Msg Id.
+  ///
+  /// Field type is Int32.
+  final int msgId;
+
+  /// Query Type.
+  final WidgetQueryTypeBase queryType;
+
+  /// Data.
+  final Uint8List data;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x5c550579.
+    buffer.writeInt32(0x5c550579);
+
+    // Write fields.
+    buffer.writeObject(peer);
+    buffer.writeInt32(msgId);
+    buffer.writeObject(queryType);
+    buffer.writeBytes(data);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "5c550579",
+      "\$name": "MessagesGetBotWidgetQueryAnswer",
+      "peer": peer,
+      "msgId": msgId,
+      "queryType": queryType,
+      "data": data,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Set Bot Widget Query Answer.
+///
+/// Return Type: `bool`.
+/// ID: `f8cdec6a`.
+class MessagesSetBotWidgetQueryAnswer extends TlMethod {
+  /// Messages Set Bot Widget Query Answer constructor.
+  const MessagesSetBotWidgetQueryAnswer({required this.queryId, this.result})
+      : super._();
+
+  /// Deserialize.
+  factory MessagesSetBotWidgetQueryAnswer.deserialize(BinaryReader reader) {
+    // Read [MessagesSetBotWidgetQueryAnswer] fields.
+    final flags = reader.readInt32();
+    final queryId = reader.readInt64();
+    final hasResultField = (flags & 1) != 0;
+    final result = hasResultField ? reader.readString() : null;
+
+    // Construct [MessagesSetBotWidgetQueryAnswer] object.
+    final returnValue = MessagesSetBotWidgetQueryAnswer(
+      queryId: queryId,
+      result: result,
+    );
+
+    // Now return the deserialized [MessagesSetBotWidgetQueryAnswer].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: result != null);
+
+    return v;
+  }
+
+  /// Query Id.
+  ///
+  /// Field type is Int64.
+  final int queryId;
+
+  /// Result.
+  final String? result;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xf8cdec6a.
+    buffer.writeInt32(0xf8cdec6a);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt64(queryId);
+    final localResultCopy = result;
+    if (localResultCopy != null) {
+      buffer.writeString(localResultCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "f8cdec6a",
+      "\$name": "MessagesSetBotWidgetQueryAnswer",
+      "flags": flags,
+      "queryId": queryId,
+      "result": result,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Edit Message Widget Data.
+///
+/// Return Type: `UpdatesBase`.
+/// ID: `f624bc1e`.
+class MessagesEditMessageWidgetData extends TlMethod {
+  /// Messages Edit Message Widget Data constructor.
+  const MessagesEditMessageWidgetData({
+    required this.peer,
+    required this.id,
+    this.publicData,
+    this.chatData,
+  }) : super._();
+
+  /// Deserialize.
+  factory MessagesEditMessageWidgetData.deserialize(BinaryReader reader) {
+    // Read [MessagesEditMessageWidgetData] fields.
+    final flags = reader.readInt32();
+    final peer = reader.readObject() as InputPeerBase;
+    final id = reader.readInt32();
+    final hasPublicDataField = (flags & 1) != 0;
+    final publicData = hasPublicDataField ? reader.readString() : null;
+    final hasChatDataField = (flags & 2) != 0;
+    final chatData = hasChatDataField ? reader.readString() : null;
+
+    // Construct [MessagesEditMessageWidgetData] object.
+    final returnValue = MessagesEditMessageWidgetData(
+      peer: peer,
+      id: id,
+      publicData: publicData,
+      chatData: chatData,
+    );
+
+    // Now return the deserialized [MessagesEditMessageWidgetData].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: publicData != null, b01: chatData != null);
+
+    return v;
+  }
+
+  /// Peer.
+  final InputPeerBase peer;
+
+  /// Id.
+  ///
+  /// Field type is Int32.
+  final int id;
+
+  /// Public Data.
+  final String? publicData;
+
+  /// Chat Data.
+  final String? chatData;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xf624bc1e.
+    buffer.writeInt32(0xf624bc1e);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeObject(peer);
+    buffer.writeInt32(id);
+    final localPublicDataCopy = publicData;
+    if (localPublicDataCopy != null) {
+      buffer.writeString(localPublicDataCopy);
+    }
+    final localChatDataCopy = chatData;
+    if (localChatDataCopy != null) {
+      buffer.writeString(localChatDataCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "f624bc1e",
+      "\$name": "MessagesEditMessageWidgetData",
+      "flags": flags,
+      "peer": peer,
+      "id": id,
+      "publicData": publicData,
+      "chatData": chatData,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Edit Inline Bot Message Widget Data.
+///
+/// Return Type: `bool`.
+/// ID: `6396ce2b`.
+class MessagesEditInlineBotMessageWidgetData extends TlMethod {
+  /// Messages Edit Inline Bot Message Widget Data constructor.
+  const MessagesEditInlineBotMessageWidgetData({
+    required this.id,
+    this.publicData,
+    this.chatData,
+  }) : super._();
+
+  /// Deserialize.
+  factory MessagesEditInlineBotMessageWidgetData.deserialize(
+    BinaryReader reader,
+  ) {
+    // Read [MessagesEditInlineBotMessageWidgetData] fields.
+    final flags = reader.readInt32();
+    final id = reader.readObject() as InputBotInlineMessageIDBase;
+    final hasPublicDataField = (flags & 1) != 0;
+    final publicData = hasPublicDataField ? reader.readString() : null;
+    final hasChatDataField = (flags & 2) != 0;
+    final chatData = hasChatDataField ? reader.readString() : null;
+
+    // Construct [MessagesEditInlineBotMessageWidgetData] object.
+    final returnValue = MessagesEditInlineBotMessageWidgetData(
+      id: id,
+      publicData: publicData,
+      chatData: chatData,
+    );
+
+    // Now return the deserialized [MessagesEditInlineBotMessageWidgetData].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: publicData != null, b01: chatData != null);
+
+    return v;
+  }
+
+  /// Id.
+  final InputBotInlineMessageIDBase id;
+
+  /// Public Data.
+  final String? publicData;
+
+  /// Chat Data.
+  final String? chatData;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x6396ce2b.
+    buffer.writeInt32(0x6396ce2b);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeObject(id);
+    final localPublicDataCopy = publicData;
+    if (localPublicDataCopy != null) {
+      buffer.writeString(localPublicDataCopy);
+    }
+    final localChatDataCopy = chatData;
+    if (localChatDataCopy != null) {
+      buffer.writeString(localChatDataCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "6396ce2b",
+      "\$name": "MessagesEditInlineBotMessageWidgetData",
+      "flags": flags,
+      "id": id,
+      "publicData": publicData,
+      "chatData": chatData,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Edit Widget Data.
+///
+/// Return Type: `bool`.
+/// ID: `eac343c0`.
+class MessagesEditWidgetData extends TlMethod {
+  /// Messages Edit Widget Data constructor.
+  const MessagesEditWidgetData({
+    required this.widgetId,
+    required this.publicData,
+    this.cacheTime,
+  }) : super._();
+
+  /// Deserialize.
+  factory MessagesEditWidgetData.deserialize(BinaryReader reader) {
+    // Read [MessagesEditWidgetData] fields.
+    final flags = reader.readInt32();
+    final widgetId = reader.readInt64();
+    final publicData = reader.readString();
+    final hasCacheTimeField = (flags & 1) != 0;
+    final cacheTime = hasCacheTimeField ? reader.readInt32() : null;
+
+    // Construct [MessagesEditWidgetData] object.
+    final returnValue = MessagesEditWidgetData(
+      widgetId: widgetId,
+      publicData: publicData,
+      cacheTime: cacheTime,
+    );
+
+    // Now return the deserialized [MessagesEditWidgetData].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: cacheTime != null);
+
+    return v;
+  }
+
+  /// Widget Id.
+  ///
+  /// Field type is Int64.
+  final int widgetId;
+
+  /// Public Data.
+  final String publicData;
+
+  /// Cache Time.
+  final int? cacheTime;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xeac343c0.
+    buffer.writeInt32(0xeac343c0);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeInt64(widgetId);
+    buffer.writeString(publicData);
+    final localCacheTimeCopy = cacheTime;
+    if (localCacheTimeCopy != null) {
+      buffer.writeInt32(localCacheTimeCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "eac343c0",
+      "\$name": "MessagesEditWidgetData",
+      "flags": flags,
+      "widgetId": widgetId,
+      "publicData": publicData,
+      "cacheTime": cacheTime,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Get Widget Public Data.
+///
+/// Return Type: `MessagesWidgetPublicDataBase`.
+/// ID: `6fc53181`.
+class MessagesGetWidgetPublicData extends TlMethod {
+  /// Messages Get Widget Public Data constructor.
+  const MessagesGetWidgetPublicData({
+    required this.peer,
+    required this.msgId,
+    required this.hash,
+  }) : super._();
+
+  /// Deserialize.
+  factory MessagesGetWidgetPublicData.deserialize(BinaryReader reader) {
+    // Read [MessagesGetWidgetPublicData] fields.
+    final peer = reader.readObject() as InputPeerBase;
+    final msgId = reader.readInt32();
+    final hash = reader.readInt64();
+
+    // Construct [MessagesGetWidgetPublicData] object.
+    final returnValue = MessagesGetWidgetPublicData(
+      peer: peer,
+      msgId: msgId,
+      hash: hash,
+    );
+
+    // Now return the deserialized [MessagesGetWidgetPublicData].
+    return returnValue;
+  }
+
+  /// Peer.
+  final InputPeerBase peer;
+
+  /// Msg Id.
+  ///
+  /// Field type is Int32.
+  final int msgId;
+
+  /// Hash.
+  ///
+  /// Field type is Int64.
+  final int hash;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x6fc53181.
+    buffer.writeInt32(0x6fc53181);
+
+    // Write fields.
+    buffer.writeObject(peer);
+    buffer.writeInt32(msgId);
+    buffer.writeInt64(hash);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "6fc53181",
+      "\$name": "MessagesGetWidgetPublicData",
+      "peer": peer,
+      "msgId": msgId,
+      "hash": hash,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Transcribe Audio File.
+///
+/// Return Type: `MessagesTranscribedAudioBase`.
+/// ID: `072d2ef7`.
+class MessagesTranscribeAudioFile extends TlMethod {
+  /// Messages Transcribe Audio File constructor.
+  const MessagesTranscribeAudioFile({required this.file}) : super._();
+
+  /// Deserialize.
+  factory MessagesTranscribeAudioFile.deserialize(BinaryReader reader) {
+    // Read [MessagesTranscribeAudioFile] fields.
+    final file = reader.readObject() as InputFileBase;
+
+    // Construct [MessagesTranscribeAudioFile] object.
+    final returnValue = MessagesTranscribeAudioFile(file: file);
+
+    // Now return the deserialized [MessagesTranscribeAudioFile].
+    return returnValue;
+  }
+
+  /// File.
+  final InputFileBase file;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x072d2ef7.
+    buffer.writeInt32(0x072d2ef7);
+
+    // Write fields.
+    buffer.writeObject(file);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "072d2ef7",
+      "\$name": "MessagesTranscribeAudioFile",
+      "file": file,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Messages Get Transcription Langs.
+///
+/// Return Type: `List<String>`.
+/// ID: `ba6cd9aa`.
+class MessagesGetTranscriptionLangs extends TlMethod {
+  /// Messages Get Transcription Langs constructor.
+  const MessagesGetTranscriptionLangs({this.peer}) : super._();
+
+  /// Deserialize.
+  factory MessagesGetTranscriptionLangs.deserialize(BinaryReader reader) {
+    // Read [MessagesGetTranscriptionLangs] fields.
+    final flags = reader.readInt32();
+    final hasPeerField = (flags & 1) != 0;
+    final peer = hasPeerField ? reader.readObject() as InputPeerBase : null;
+
+    // Construct [MessagesGetTranscriptionLangs] object.
+    final returnValue = MessagesGetTranscriptionLangs(peer: peer);
+
+    // Now return the deserialized [MessagesGetTranscriptionLangs].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: peer != null);
+
+    return v;
+  }
+
+  /// Peer.
+  final InputPeerBase? peer;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xba6cd9aa.
+    buffer.writeInt32(0xba6cd9aa);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    final localPeerCopy = peer;
+    if (localPeerCopy != null) {
+      buffer.writeObject(localPeerCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "ba6cd9aa",
+      "\$name": "MessagesGetTranscriptionLangs",
+      "flags": flags,
+      "peer": peer,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
 /// Updates Get State.
 ///
 /// Return Type: `UpdatesStateBase`.
@@ -161183,13 +165209,14 @@ class ChannelsDeactivateAllUsernames extends TlMethod {
 /// Channels Toggle Forum.
 ///
 /// Return Type: `UpdatesBase`.
-/// ID: `3ff75734`.
+/// ID: `a2952b54`.
 class ChannelsToggleForum extends TlMethod {
   /// Channels Toggle Forum constructor.
   const ChannelsToggleForum({
     required this.channel,
     required this.enabled,
     required this.tabs,
+    required this.sidebar,
   }) : super._();
 
   /// Deserialize.
@@ -161198,12 +165225,14 @@ class ChannelsToggleForum extends TlMethod {
     final channel = reader.readObject() as InputChannelBase;
     final enabled = reader.readBool();
     final tabs = reader.readBool();
+    final sidebar = reader.readBool();
 
     // Construct [ChannelsToggleForum] object.
     final returnValue = ChannelsToggleForum(
       channel: channel,
       enabled: enabled,
       tabs: tabs,
+      sidebar: sidebar,
     );
 
     // Now return the deserialized [ChannelsToggleForum].
@@ -161219,16 +165248,20 @@ class ChannelsToggleForum extends TlMethod {
   /// Tabs.
   final bool tabs;
 
+  /// Sidebar.
+  final bool sidebar;
+
   /// Serialize.
   @override
   void serialize(List<int> buffer) {
-    // Write type-id 0x3ff75734.
-    buffer.writeInt32(0x3ff75734);
+    // Write type-id 0xa2952b54.
+    buffer.writeInt32(0xa2952b54);
 
     // Write fields.
     buffer.writeObject(channel);
     buffer.writeBool(enabled);
     buffer.writeBool(tabs);
+    buffer.writeBool(sidebar);
 
     // Finished serialization.
   }
@@ -161236,11 +165269,12 @@ class ChannelsToggleForum extends TlMethod {
   @override
   Map<String, dynamic> toJson() {
     final returnValue = <String, dynamic>{
-      "\$hash": "3ff75734",
+      "\$hash": "a2952b54",
       "\$name": "ChannelsToggleForum",
       "channel": channel,
       "enabled": enabled,
       "tabs": tabs,
+      "sidebar": sidebar,
     };
 
     // Finished toJson.
@@ -167788,45 +171822,54 @@ class PaymentsGetSavedStarGift extends TlMethod {
 /// Payments Get Star Gift Withdrawal Url.
 ///
 /// Return Type: `PaymentsStarGiftWithdrawalUrlBase`.
-/// ID: `d06e93a8`.
+/// ID: `c8ca817b`.
 class PaymentsGetStarGiftWithdrawalUrl extends TlMethod {
   /// Payments Get Star Gift Withdrawal Url constructor.
   const PaymentsGetStarGiftWithdrawalUrl({
     required this.stargift,
-    required this.password,
+    required this.tmpPassword,
   }) : super._();
 
   /// Deserialize.
   factory PaymentsGetStarGiftWithdrawalUrl.deserialize(BinaryReader reader) {
     // Read [PaymentsGetStarGiftWithdrawalUrl] fields.
+    final _ = reader.readInt32(); // flags.
     final stargift = reader.readObject() as InputSavedStarGiftBase;
-    final password = reader.readObject() as InputCheckPasswordSRPBase;
+    final tmpPassword = reader.readBytes();
 
     // Construct [PaymentsGetStarGiftWithdrawalUrl] object.
     final returnValue = PaymentsGetStarGiftWithdrawalUrl(
       stargift: stargift,
-      password: password,
+      tmpPassword: tmpPassword,
     );
 
     // Now return the deserialized [PaymentsGetStarGiftWithdrawalUrl].
     return returnValue;
   }
 
+  /// Flags.
+  int get flags {
+    final v = _flag();
+
+    return v;
+  }
+
   /// Stargift.
   final InputSavedStarGiftBase stargift;
 
-  /// Password.
-  final InputCheckPasswordSRPBase password;
+  /// Tmp Password.
+  final Uint8List tmpPassword;
 
   /// Serialize.
   @override
   void serialize(List<int> buffer) {
-    // Write type-id 0xd06e93a8.
-    buffer.writeInt32(0xd06e93a8);
+    // Write type-id 0xc8ca817b.
+    buffer.writeInt32(0xc8ca817b);
 
     // Write fields.
+    buffer.writeInt32(flags);
     buffer.writeObject(stargift);
-    buffer.writeObject(password);
+    buffer.writeBytes(tmpPassword);
 
     // Finished serialization.
   }
@@ -167834,10 +171877,11 @@ class PaymentsGetStarGiftWithdrawalUrl extends TlMethod {
   @override
   Map<String, dynamic> toJson() {
     final returnValue = <String, dynamic>{
-      "\$hash": "d06e93a8",
+      "\$hash": "c8ca817b",
       "\$name": "PaymentsGetStarGiftWithdrawalUrl",
+      "flags": flags,
       "stargift": stargift,
-      "password": password,
+      "tmpPassword": tmpPassword,
     };
 
     // Finished toJson.
@@ -169851,6 +173895,276 @@ class PaymentsCreateOnrampSession extends TlMethod {
       "successReturnUrl": successReturnUrl,
       "failReturnUrl": failReturnUrl,
       "cryptoAmount": cryptoAmount,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Payments Withdraw Star Gift.
+///
+/// Return Type: `bool`.
+/// ID: `ec2030ae`.
+class PaymentsWithdrawStarGift extends TlMethod {
+  /// Payments Withdraw Star Gift constructor.
+  const PaymentsWithdrawStarGift({
+    required this.keepOnProfile,
+    required this.stargift,
+    required this.tmpPassword,
+  }) : super._();
+
+  /// Deserialize.
+  factory PaymentsWithdrawStarGift.deserialize(BinaryReader reader) {
+    // Read [PaymentsWithdrawStarGift] fields.
+    final flags = reader.readInt32();
+    final keepOnProfile = (flags & 1) != 0;
+    final stargift = reader.readObject() as InputSavedStarGiftBase;
+    final tmpPassword = reader.readBytes();
+
+    // Construct [PaymentsWithdrawStarGift] object.
+    final returnValue = PaymentsWithdrawStarGift(
+      keepOnProfile: keepOnProfile,
+      stargift: stargift,
+      tmpPassword: tmpPassword,
+    );
+
+    // Now return the deserialized [PaymentsWithdrawStarGift].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: keepOnProfile);
+
+    return v;
+  }
+
+  /// keep_on_profile: bit 0 of flags.0?true
+  final bool keepOnProfile;
+
+  /// Stargift.
+  final InputSavedStarGiftBase stargift;
+
+  /// Tmp Password.
+  final Uint8List tmpPassword;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xec2030ae.
+    buffer.writeInt32(0xec2030ae);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeObject(stargift);
+    buffer.writeBytes(tmpPassword);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "ec2030ae",
+      "\$name": "PaymentsWithdrawStarGift",
+      "flags": flags,
+      "keepOnProfile": keepOnProfile,
+      "stargift": stargift,
+      "tmpPassword": tmpPassword,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Payments Deposit Star Gift.
+///
+/// Return Type: `PaymentsStarGiftDepositPayloadBase`.
+/// ID: `c0a2ea9f`.
+class PaymentsDepositStarGift extends TlMethod {
+  /// Payments Deposit Star Gift constructor.
+  const PaymentsDepositStarGift({
+    required this.hideSender,
+    required this.peer,
+    required this.slug,
+  }) : super._();
+
+  /// Deserialize.
+  factory PaymentsDepositStarGift.deserialize(BinaryReader reader) {
+    // Read [PaymentsDepositStarGift] fields.
+    final flags = reader.readInt32();
+    final hideSender = (flags & 1) != 0;
+    final peer = reader.readObject() as InputPeerBase;
+    final slug = reader.readString();
+
+    // Construct [PaymentsDepositStarGift] object.
+    final returnValue = PaymentsDepositStarGift(
+      hideSender: hideSender,
+      peer: peer,
+      slug: slug,
+    );
+
+    // Now return the deserialized [PaymentsDepositStarGift].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: hideSender);
+
+    return v;
+  }
+
+  /// hide_sender: bit 0 of flags.0?true
+  final bool hideSender;
+
+  /// Peer.
+  final InputPeerBase peer;
+
+  /// Slug.
+  final String slug;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0xc0a2ea9f.
+    buffer.writeInt32(0xc0a2ea9f);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeObject(peer);
+    buffer.writeString(slug);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "c0a2ea9f",
+      "\$name": "PaymentsDepositStarGift",
+      "flags": flags,
+      "hideSender": hideSender,
+      "peer": peer,
+      "slug": slug,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Payments Display Star Gift.
+///
+/// Return Type: `bool`.
+/// ID: `4aa5f0fe`.
+class PaymentsDisplayStarGift extends TlMethod {
+  /// Payments Display Star Gift constructor.
+  const PaymentsDisplayStarGift({this.peer, required this.slug}) : super._();
+
+  /// Deserialize.
+  factory PaymentsDisplayStarGift.deserialize(BinaryReader reader) {
+    // Read [PaymentsDisplayStarGift] fields.
+    final flags = reader.readInt32();
+    final hasPeerField = (flags & 1) != 0;
+    final peer = hasPeerField ? reader.readObject() as InputPeerBase : null;
+    final slug = reader.readString();
+
+    // Construct [PaymentsDisplayStarGift] object.
+    final returnValue = PaymentsDisplayStarGift(peer: peer, slug: slug);
+
+    // Now return the deserialized [PaymentsDisplayStarGift].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: peer != null);
+
+    return v;
+  }
+
+  /// Peer.
+  final InputPeerBase? peer;
+
+  /// Slug.
+  final String slug;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x4aa5f0fe.
+    buffer.writeInt32(0x4aa5f0fe);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    final localPeerCopy = peer;
+    if (localPeerCopy != null) {
+      buffer.writeObject(localPeerCopy);
+    }
+    buffer.writeString(slug);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "4aa5f0fe",
+      "\$name": "PaymentsDisplayStarGift",
+      "flags": flags,
+      "peer": peer,
+      "slug": slug,
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Payments Delete Star Gift.
+///
+/// Return Type: `bool`.
+/// ID: `3cdaf8aa`.
+class PaymentsDeleteStarGift extends TlMethod {
+  /// Payments Delete Star Gift constructor.
+  const PaymentsDeleteStarGift({required this.stargift}) : super._();
+
+  /// Deserialize.
+  factory PaymentsDeleteStarGift.deserialize(BinaryReader reader) {
+    // Read [PaymentsDeleteStarGift] fields.
+    final stargift = reader.readObject() as InputSavedStarGiftBase;
+
+    // Construct [PaymentsDeleteStarGift] object.
+    final returnValue = PaymentsDeleteStarGift(stargift: stargift);
+
+    // Now return the deserialized [PaymentsDeleteStarGift].
+    return returnValue;
+  }
+
+  /// Stargift.
+  final InputSavedStarGiftBase stargift;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x3cdaf8aa.
+    buffer.writeInt32(0x3cdaf8aa);
+
+    // Write fields.
+    buffer.writeObject(stargift);
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "3cdaf8aa",
+      "\$name": "PaymentsDeleteStarGift",
+      "stargift": stargift,
     };
 
     // Finished toJson.
@@ -182193,6 +186507,78 @@ class WalletTonConnectGetSessions extends TlMethod {
     final returnValue = <String, dynamic>{
       "\$hash": "a7ffb56e",
       "\$name": "WalletTonConnectGetSessions",
+    };
+
+    // Finished toJson.
+    return returnValue;
+  }
+}
+
+/// Wallet Set Card Stickers.
+///
+/// Return Type: `WalletCardBase`.
+/// ID: `068509ac`.
+class WalletSetCardStickers extends TlMethod {
+  /// Wallet Set Card Stickers constructor.
+  const WalletSetCardStickers({required this.stickers, this.bgNftAddress})
+      : super._();
+
+  /// Deserialize.
+  factory WalletSetCardStickers.deserialize(BinaryReader reader) {
+    // Read [WalletSetCardStickers] fields.
+    final flags = reader.readInt32();
+    final stickers = reader.readVectorObject<InputWalletCardStickerBase>();
+    final hasBgNftAddressField = (flags & 1) != 0;
+    final bgNftAddress = hasBgNftAddressField ? reader.readString() : null;
+
+    // Construct [WalletSetCardStickers] object.
+    final returnValue = WalletSetCardStickers(
+      stickers: stickers.items,
+      bgNftAddress: bgNftAddress,
+    );
+
+    // Now return the deserialized [WalletSetCardStickers].
+    return returnValue;
+  }
+
+  /// Flags.
+  int get flags {
+    final v = _flag(b00: bgNftAddress != null);
+
+    return v;
+  }
+
+  /// Stickers.
+  final List<InputWalletCardStickerBase> stickers;
+
+  /// Bg Nft Address.
+  final String? bgNftAddress;
+
+  /// Serialize.
+  @override
+  void serialize(List<int> buffer) {
+    // Write type-id 0x068509ac.
+    buffer.writeInt32(0x068509ac);
+
+    // Write fields.
+    buffer.writeInt32(flags);
+    buffer.writeVectorObject(stickers);
+    final localBgNftAddressCopy = bgNftAddress;
+    if (localBgNftAddressCopy != null) {
+      buffer.writeString(localBgNftAddressCopy);
+    }
+
+    // Finished serialization.
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final returnValue = <String, dynamic>{
+      "\$hash": "068509ac",
+      "\$name": "WalletSetCardStickers",
+      "flags": flags,
+      "stickers": stickers,
+      "bgNftAddress": bgNftAddress,
     };
 
     // Finished toJson.

@@ -4026,6 +4026,84 @@ abstract class AuthFirebasePnvIntentBase extends TlConstructor {
   const AuthFirebasePnvIntentBase._() : super._();
 }
 
+/// Predicate Input Ton Connect Oauth Session.
+abstract class InputTonConnectOauthSessionBase extends TlConstructor {
+  /// Predicate Input Ton Connect Oauth Session constructor.
+  const InputTonConnectOauthSessionBase._() : super._();
+}
+
+/// Predicate Exported No Paid Messages Token.
+abstract class ExportedNoPaidMessagesTokenBase extends TlConstructor {
+  /// Predicate Exported No Paid Messages Token constructor.
+  const ExportedNoPaidMessagesTokenBase._() : super._();
+}
+
+/// Predicate Share Theme.
+abstract class ShareThemeBase extends TlConstructor {
+  /// Predicate Share Theme constructor.
+  const ShareThemeBase._() : super._();
+}
+
+/// Predicate Share Theme Backdrop Option.
+abstract class ShareThemeBackdropOptionBase extends TlConstructor {
+  /// Predicate Share Theme Backdrop Option constructor.
+  const ShareThemeBackdropOptionBase._() : super._();
+}
+
+/// Predicate Share Theme Backdrops.
+abstract class ShareThemeBackdropsBase extends TlConstructor {
+  /// Predicate Share Theme Backdrops constructor.
+  const ShareThemeBackdropsBase._() : super._();
+}
+
+/// Predicate Input Wallet Card Sticker.
+abstract class InputWalletCardStickerBase extends TlConstructor {
+  /// Predicate Input Wallet Card Sticker constructor.
+  const InputWalletCardStickerBase._() : super._();
+}
+
+/// Predicate Wallet Card Sticker.
+abstract class WalletCardStickerBase extends TlConstructor {
+  /// Predicate Wallet Card Sticker constructor.
+  const WalletCardStickerBase._() : super._();
+}
+
+/// Predicate Wallet Card.
+abstract class WalletCardBase extends TlConstructor {
+  /// Predicate Wallet Card constructor.
+  const WalletCardBase._() : super._();
+}
+
+/// Predicate Payments Star Gift Deposit Payload.
+abstract class PaymentsStarGiftDepositPayloadBase extends TlConstructor {
+  /// Predicate Payments Star Gift Deposit Payload constructor.
+  const PaymentsStarGiftDepositPayloadBase._() : super._();
+}
+
+/// Predicate User Wallet.
+abstract class UserWalletBase extends TlConstructor {
+  /// Predicate User Wallet constructor.
+  const UserWalletBase._() : super._();
+}
+
+/// Predicate Widget Query Type.
+abstract class WidgetQueryTypeBase extends TlConstructor {
+  /// Predicate Widget Query Type constructor.
+  const WidgetQueryTypeBase._() : super._();
+}
+
+/// Predicate Messages Bot Widget Query Answer.
+abstract class MessagesBotWidgetQueryAnswerBase extends TlConstructor {
+  /// Predicate Messages Bot Widget Query Answer constructor.
+  const MessagesBotWidgetQueryAnswerBase._() : super._();
+}
+
+/// Predicate Messages Widget Public Data.
+abstract class MessagesWidgetPublicDataBase extends TlConstructor {
+  /// Predicate Messages Widget Public Data constructor.
+  const MessagesWidgetPublicDataBase._() : super._();
+}
+
 /// Predicate Decrypted Message.
 abstract class DecryptedMessageBase extends TlConstructor {
   /// Predicate Decrypted Message constructor.

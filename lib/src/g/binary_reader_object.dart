@@ -358,6 +358,14 @@ TlObject _readObject(BinaryReader reader) {
     return InputMediaStakeDice.deserialize(reader);
   }
 
+  if (id == 0x44f6c04e) {
+    return InputMediaWidget.deserialize(reader);
+  }
+
+  if (id == 0x7c855cb5) {
+    return InputMediaWidgetId.deserialize(reader);
+  }
+
   if (id == 0x1ca48f57) {
     return InputChatPhotoEmpty.deserialize(reader);
   }
@@ -530,7 +538,7 @@ TlObject _readObject(BinaryReader reader) {
     return ChatForbidden.deserialize(reader);
   }
 
-  if (id == 0xd49f34c6) {
+  if (id == 0x7ad15240) {
     return Channel.deserialize(reader);
   }
 
@@ -550,7 +558,7 @@ TlObject _readObject(BinaryReader reader) {
     return ChatFull.deserialize(reader);
   }
 
-  if (id == 0xa04e8d3a) {
+  if (id == 0xc4c4dd40) {
     return ChannelFull.deserialize(reader);
   }
 
@@ -672,6 +680,10 @@ TlObject _readObject(BinaryReader reader) {
 
   if (id == 0xca5cab89) {
     return MessageMediaVideoStream.deserialize(reader);
+  }
+
+  if (id == 0x2238f214) {
+    return MessageMediaWidget.deserialize(reader);
   }
 
   if (id == 0xb6aef7b0) {
@@ -958,6 +970,10 @@ TlObject _readObject(BinaryReader reader) {
     return MessageActionWalletTonConnectRequest.deserialize(reader);
   }
 
+  if (id == 0xc1d2f1c6) {
+    return MessageActionNoPaidMessagesTokenUsed.deserialize(reader);
+  }
+
   if (id == 0xfc89f7f3) {
     return Dialog.deserialize(reader);
   }
@@ -1118,7 +1134,7 @@ TlObject _readObject(BinaryReader reader) {
     return InputReportReasonPersonalDetails.deserialize(reader);
   }
 
-  if (id == 0x06cbe645) {
+  if (id == 0xb90c2afd) {
     return UserFull.deserialize(reader);
   }
 
@@ -1948,6 +1964,30 @@ TlObject _readObject(BinaryReader reader) {
 
   if (id == 0xd1ee8199) {
     return UpdateWalletTonConnectPendingDisconnect.deserialize(reader);
+  }
+
+  if (id == 0x2366665c) {
+    return UpdateEditForumTopic.deserialize(reader);
+  }
+
+  if (id == 0xb373fe68) {
+    return UpdateBotWidgetQuery.deserialize(reader);
+  }
+
+  if (id == 0xa5f07e08) {
+    return UpdateInlineBotWidgetQuery.deserialize(reader);
+  }
+
+  if (id == 0xfa89bef7) {
+    return UpdateBotWidgetCopyQuery.deserialize(reader);
+  }
+
+  if (id == 0xbbb078dd) {
+    return UpdateMessageWidgetData.deserialize(reader);
+  }
+
+  if (id == 0x734c2e7b) {
+    return UpdateTranscribedAudioFile.deserialize(reader);
   }
 
   if (id == 0xa56c2a3e) {
@@ -2938,6 +2978,14 @@ TlObject _readObject(BinaryReader reader) {
     return InputBotInlineMessageRichMessage.deserialize(reader);
   }
 
+  if (id == 0xf597a3f0) {
+    return InputBotInlineMessageWidget.deserialize(reader);
+  }
+
+  if (id == 0xfe8b792b) {
+    return InputBotInlineMessageWidgetId.deserialize(reader);
+  }
+
   if (id == 0x88bf9319) {
     return InputBotInlineResult.deserialize(reader);
   }
@@ -2984,6 +3032,10 @@ TlObject _readObject(BinaryReader reader) {
 
   if (id == 0x0a617e7b) {
     return BotInlineMessageRichMessage.deserialize(reader);
+  }
+
+  if (id == 0xbaa17834) {
+    return BotInlineMessageWidget.deserialize(reader);
   }
 
   if (id == 0x11965f3a) {
@@ -4485,7 +4537,7 @@ TlObject _readObject(BinaryReader reader) {
     return MessagesSearchCounter.deserialize(reader);
   }
 
-  if (id == 0x3cd623ec) {
+  if (id == 0xbdca6167) {
     return UrlAuthResultRequest.deserialize(reader);
   }
 
@@ -4737,7 +4789,7 @@ TlObject _readObject(BinaryReader reader) {
     return MessagesDiscussionMessage.deserialize(reader);
   }
 
-  if (id == 0x1b97dd66) {
+  if (id == 0xddb5ab75) {
     return MessageReplyHeader.deserialize(reader);
   }
 
@@ -5549,7 +5601,7 @@ TlObject _readObject(BinaryReader reader) {
     return StoriesStoryViews.deserialize(reader);
   }
 
-  if (id == 0x3bd4b7c2) {
+  if (id == 0x75c1ad70) {
     return InputReplyToMessage.deserialize(reader);
   }
 
@@ -6937,6 +6989,14 @@ TlObject _readObject(BinaryReader reader) {
     return WalletTransactionPeerUnsupported.deserialize(reader);
   }
 
+  if (id == 0x54e70c31) {
+    return WalletTransactionPeerChannel.deserialize(reader);
+  }
+
+  if (id == 0xf4729499) {
+    return WalletTransactionPeerTelegramGift.deserialize(reader);
+  }
+
   if (id == 0x952dc143) {
     return WalletTransaction.deserialize(reader);
   }
@@ -7009,7 +7069,7 @@ TlObject _readObject(BinaryReader reader) {
     return WalletNftAttribute.deserialize(reader);
   }
 
-  if (id == 0x3441fd1c) {
+  if (id == 0x173dfaf3) {
     return WalletNftItem.deserialize(reader);
   }
 
@@ -7019,6 +7079,86 @@ TlObject _readObject(BinaryReader reader) {
 
   if (id == 0xdf5ac00c) {
     return AuthFirebasePnvIntent.deserialize(reader);
+  }
+
+  if (id == 0x629f66ce) {
+    return InputTonConnectOauthSession.deserialize(reader);
+  }
+
+  if (id == 0x695dd042) {
+    return ExportedNoPaidMessagesToken.deserialize(reader);
+  }
+
+  if (id == 0x95ace84f) {
+    return ShareThemeDefault.deserialize(reader);
+  }
+
+  if (id == 0x64b334e1) {
+    return ShareThemeEmojiBackdrop.deserialize(reader);
+  }
+
+  if (id == 0xebece66d) {
+    return ShareThemeGift.deserialize(reader);
+  }
+
+  if (id == 0x3fb92b5b) {
+    return InputShareThemeGift.deserialize(reader);
+  }
+
+  if (id == 0x45c1d652) {
+    return ShareThemeBackdropOption.deserialize(reader);
+  }
+
+  if (id == 0x7a3f6dff) {
+    return ShareThemeBackdropsNotModified.deserialize(reader);
+  }
+
+  if (id == 0xaaeadce0) {
+    return ShareThemeBackdrops.deserialize(reader);
+  }
+
+  if (id == 0x57df45a7) {
+    return InputWalletCardSticker.deserialize(reader);
+  }
+
+  if (id == 0xf3010cba) {
+    return WalletCardSticker.deserialize(reader);
+  }
+
+  if (id == 0x8ed043b1) {
+    return WalletCard.deserialize(reader);
+  }
+
+  if (id == 0x725bb4eb) {
+    return PaymentsStarGiftDepositPayload.deserialize(reader);
+  }
+
+  if (id == 0x454d2737) {
+    return UserWallet.deserialize(reader);
+  }
+
+  if (id == 0x16d8cf0b) {
+    return WidgetQueryTypeData.deserialize(reader);
+  }
+
+  if (id == 0x192047dc) {
+    return WidgetQueryTypeSignData.deserialize(reader);
+  }
+
+  if (id == 0xff3b33b4) {
+    return WidgetQueryTypeSentTransaction.deserialize(reader);
+  }
+
+  if (id == 0x95b73023) {
+    return MessagesBotWidgetQueryAnswer.deserialize(reader);
+  }
+
+  if (id == 0xb9196e57) {
+    return MessagesWidgetPublicDataNotModified.deserialize(reader);
+  }
+
+  if (id == 0x04493bff) {
+    return MessagesWidgetPublicData.deserialize(reader);
   }
 
   if (id == 0xcb9f372d) {
@@ -7837,6 +7977,14 @@ TlObject _readObject(BinaryReader reader) {
     return ContactsUpdateContactNote.deserialize(reader);
   }
 
+  if (id == 0x83c586ae) {
+    return ContactsExportNoPaidMessagesToken.deserialize(reader);
+  }
+
+  if (id == 0x35a7c6ca) {
+    return ContactsImportNoPaidMessagesToken.deserialize(reader);
+  }
+
   if (id == 0x63c66506) {
     return MessagesGetMessages.deserialize(reader);
   }
@@ -8269,7 +8417,7 @@ TlObject _readObject(BinaryReader reader) {
     return MessagesRequestUrlAuth.deserialize(reader);
   }
 
-  if (id == 0x67a3f0de) {
+  if (id == 0x18dd4e92) {
     return MessagesAcceptUrlAuth.deserialize(reader);
   }
 
@@ -8873,6 +9021,46 @@ TlObject _readObject(BinaryReader reader) {
     return MessagesRequestChatJoinWebView.deserialize(reader);
   }
 
+  if (id == 0x698a9b1a) {
+    return MessagesSetShareTheme.deserialize(reader);
+  }
+
+  if (id == 0xf4599ef2) {
+    return MessagesGetShareThemeBackdrops.deserialize(reader);
+  }
+
+  if (id == 0x5c550579) {
+    return MessagesGetBotWidgetQueryAnswer.deserialize(reader);
+  }
+
+  if (id == 0xf8cdec6a) {
+    return MessagesSetBotWidgetQueryAnswer.deserialize(reader);
+  }
+
+  if (id == 0xf624bc1e) {
+    return MessagesEditMessageWidgetData.deserialize(reader);
+  }
+
+  if (id == 0x6396ce2b) {
+    return MessagesEditInlineBotMessageWidgetData.deserialize(reader);
+  }
+
+  if (id == 0xeac343c0) {
+    return MessagesEditWidgetData.deserialize(reader);
+  }
+
+  if (id == 0x6fc53181) {
+    return MessagesGetWidgetPublicData.deserialize(reader);
+  }
+
+  if (id == 0x072d2ef7) {
+    return MessagesTranscribeAudioFile.deserialize(reader);
+  }
+
+  if (id == 0xba6cd9aa) {
+    return MessagesGetTranscriptionLangs.deserialize(reader);
+  }
+
   if (id == 0xedd4882a) {
     return UpdatesGetState.deserialize(reader);
   }
@@ -9201,7 +9389,7 @@ TlObject _readObject(BinaryReader reader) {
     return ChannelsDeactivateAllUsernames.deserialize(reader);
   }
 
-  if (id == 0x3ff75734) {
+  if (id == 0xa2952b54) {
     return ChannelsToggleForum.deserialize(reader);
   }
 
@@ -9605,7 +9793,7 @@ TlObject _readObject(BinaryReader reader) {
     return PaymentsGetSavedStarGift.deserialize(reader);
   }
 
-  if (id == 0xd06e93a8) {
+  if (id == 0xc8ca817b) {
     return PaymentsGetStarGiftWithdrawalUrl.deserialize(reader);
   }
 
@@ -9715,6 +9903,22 @@ TlObject _readObject(BinaryReader reader) {
 
   if (id == 0xa2197cf6) {
     return PaymentsCreateOnrampSession.deserialize(reader);
+  }
+
+  if (id == 0xec2030ae) {
+    return PaymentsWithdrawStarGift.deserialize(reader);
+  }
+
+  if (id == 0xc0a2ea9f) {
+    return PaymentsDepositStarGift.deserialize(reader);
+  }
+
+  if (id == 0x4aa5f0fe) {
+    return PaymentsDisplayStarGift.deserialize(reader);
+  }
+
+  if (id == 0x3cdaf8aa) {
+    return PaymentsDeleteStarGift.deserialize(reader);
   }
 
   if (id == 0x9021ab67) {
@@ -10419,6 +10623,10 @@ TlObject _readObject(BinaryReader reader) {
 
   if (id == 0xa7ffb56e) {
     return WalletTonConnectGetSessions.deserialize(reader);
+  }
+
+  if (id == 0x068509ac) {
+    return WalletSetCardStickers.deserialize(reader);
   }
 
   // From end-to-end.tl
